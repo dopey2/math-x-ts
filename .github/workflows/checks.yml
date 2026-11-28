@@ -1,0 +1,79 @@
+name: Checks
+
+on:
+  push:
+    # Every branch (tag pushes don't trigger it)
+    branches: ["**"]
+  pull_request:
+    branches: [main, dev]
+  # Lets other workflows run these checks as one of their jobs
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A new push to the same branch cancels the run that is still going
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run lint
+
+  types:
+    name: Type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run check:types
+
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      # Report every Node version, not only the first one that fails
+      fail-fast: false
+      matrix:
+        # The supported Node.js LTS lines. tsdown needs >= 22.18; "22" resolves to the latest 22.x.
+        node: [22, 24, 26]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm run test
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run build
+
+      # Smoke test of the build output: load each package by its name, which goes
+      # through the "exports" field in package.json, in both formats (CJS + ESM).
+      - name: Load the built packages (require + import)
+        run: |
+          for p in expressions generix; do
+            node -e "const m = require('@math-x-ts/$p'); if (!Object.keys(m).length) throw new Error('$p: no exports'); console.log('require @math-x-ts/$p:', Object.keys(m).join(', '))"
+            node --input-type=module -e "const m = await import('@math-x-ts/$p'); if (!Object.keys(m).length) throw new Error('$p: no exports'); console.log('import  @math-x-ts/$p:', Object.keys(m).join(', '))"
+          done
+
+      - name: Show what would be published
+        run: npm pack --dry-run -w @math-x-ts/expressions -w @math-x-ts/generix

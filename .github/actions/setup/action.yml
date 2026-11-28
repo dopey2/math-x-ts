@@ -1,0 +1,31 @@
+name: Setup
+description: Install Node.js and the dependencies of the library packages (expressions, generix)
+
+inputs:
+  node-version:
+    description: Node.js version to use. Defaults to the version in .nvmrc.
+    required: false
+    default: ""
+  cache:
+    description: Package manager whose downloads to cache ("npm"), or "" for no cache.
+    required: false
+    default: npm
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v7
+      with:
+        # Exactly one of the two is set: an explicit version (test matrix) or .nvmrc
+        node-version: ${{ inputs.node-version }}
+        node-version-file: ${{ inputs.node-version == '' && '.nvmrc' || '' }}
+        cache: ${{ inputs.cache }}
+
+    # Only the root and the two library workspaces: the documentation package's
+    # Docusaurus dependencies are not needed (and are most of the install).
+    # --ignore-scripts: skips husky's git hook setup and generix's automatic
+    # node-gyp rebuild; tests use the committed binary in packages/generix/node_addons.
+    - name: Install dependencies
+      shell: bash
+      run: npm ci -w @math-x-ts/expressions -w @math-x-ts/generix --include-workspace-root --ignore-scripts
