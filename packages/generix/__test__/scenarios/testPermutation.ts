@@ -142,6 +142,19 @@ export const testPermutation = (Permutation: typeof P) => {
             const assertion = areCombinationsEqual(combinations, expected);
             expect(assertion).toBe(true);
         });
+
+        it("Pick between 0 and 0 elements returns no permutation (m = 0)", () => {
+            expect(Permutation.withRepetition(SET_A, 0, 0)).toEqual([]);
+        });
+
+        it("Pick between 0 and 1 elements does not generate the empty permutation", () => {
+            expect(Permutation.withRepetition(SET_A, 0, 1)).toEqual(PERMUTATION_A_SIZE_1);
+        });
+
+        it("Returns no permutation when n > m", () => {
+            expect(Permutation.withRepetition(SET_A, 1, 0)).toEqual([]);
+            expect(Permutation.withRepetition(SET_A, 3, 2)).toEqual([]);
+        });
     });
 
     describe("Permutation without repetition", () => {

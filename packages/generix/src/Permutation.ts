@@ -81,7 +81,7 @@ export default class Permutation {
 
         for(const s of elements) {
             combinations.push([s]);
-            if(n <= 1) {
+            if(n <= 1 && m >= 1) {
                 result.push([s]);
             }
         }
