@@ -3,7 +3,7 @@ import Constant from "./Constant";
 import Add from "./Add";
 import Multiply from "./Multiply";
 import Subtract from "./Subtract";
-import Utils from "./utils";
+import { lcm } from "./number-helpers";
 import Divide from "./Divide";
 
 
@@ -100,7 +100,7 @@ export default class Fraction extends MathNode implements ToFraction {
             const DENOMINATOR_A = fractionA.d.value;
             const DENOMINATOR_B = fractionB.d.value;
 
-            const LCM = Utils.lcm(DENOMINATOR_A, DENOMINATOR_B);
+            const LCM = lcm(DENOMINATOR_A, DENOMINATOR_B);
             const COMMON_A = LCM / DENOMINATOR_A;
             const COMMON_B = LCM / DENOMINATOR_B;
 
