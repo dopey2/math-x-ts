@@ -59,6 +59,6 @@ export default class Variable extends MathNode {
      * @inheritDoc
      */
     isEqual(mathNode: MathNode): boolean {
-        return this.type === mathNode.type && mathNode instanceof Variable && this.name === mathNode.name;
+        return mathNode instanceof Variable && this.type === mathNode.type && this.name === mathNode.name;
     }
 }

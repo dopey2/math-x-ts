@@ -72,8 +72,8 @@ export default class Constant extends MathNode implements ToFraction {
      */
     isEqual(mathNode: MathNode): boolean {
         return (
-            this.type === mathNode.type
-            && mathNode instanceof Constant
+            mathNode instanceof Constant
+            && this.type === mathNode.type
             && this.value === mathNode.value
         );
     }

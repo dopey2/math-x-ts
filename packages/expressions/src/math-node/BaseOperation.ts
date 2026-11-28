@@ -67,10 +67,10 @@ export default abstract class BaseOperation extends MathNode {
      */
     isEqual(mathNode: MathNode): boolean {
         return (
-            this.type === mathNode.type
-            && this instanceof BaseOperation
-            && this.right.isEqual((mathNode as BaseOperation).right)
-            && this.left.isEqual((mathNode as BaseOperation).left)
+            mathNode instanceof BaseOperation
+            && this.type === mathNode.type
+            && this.right.isEqual(mathNode.right)
+            && this.left.isEqual(mathNode.left)
         );
     }
 

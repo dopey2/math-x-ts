@@ -72,8 +72,8 @@ export default class Exponent extends MathNode {
      */
     isEqual(mathNode: MathNode): boolean {
         return (
-            this.type === mathNode.type
-            && mathNode instanceof Exponent
+            mathNode instanceof Exponent
+            && this.type === mathNode.type
             && this.base.isEqual(mathNode.base)
             && this.exponent.isEqual(mathNode.exponent)
         );

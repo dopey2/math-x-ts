@@ -64,8 +64,8 @@ export default class Equal extends MathNode {
      */
     isEqual(mathNode: MathNode): boolean {
         return (
-            this.type === mathNode.type
-            && mathNode instanceof Equal
+            mathNode instanceof Equal
+            && this.type === mathNode.type
             && this.left.isEqual(mathNode.left)
             && this.right.isEqual(mathNode.right)
         );

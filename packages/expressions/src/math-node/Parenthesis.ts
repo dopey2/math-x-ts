@@ -64,8 +64,8 @@ export default class Parenthesis extends MathNode {
      */
     isEqual(mathNode: MathNode): boolean {
         return (
-            this.type === mathNode.type
-            && mathNode instanceof Parenthesis
+            mathNode instanceof Parenthesis
+            && this.type === mathNode.type
             && this.content.isEqual(mathNode.content)
         );
     }

@@ -65,8 +65,8 @@ export default class Negative extends MathNode {
      */
     isEqual(mathNode: MathNode): boolean {
         return (
-            this.type === mathNode.type
-            && mathNode instanceof Negative
+            mathNode instanceof Negative
+            && this.type === mathNode.type
             && this.content.isEqual(mathNode.content)
         );
     }

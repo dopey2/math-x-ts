@@ -377,8 +377,8 @@ export default class Fraction extends MathNode implements ToFraction {
      */
     isEqual(mathNode: MathNode): boolean {
         return (
-            this.type === mathNode.type
-            && mathNode instanceof Fraction
+            mathNode instanceof Fraction
+            && this.type === mathNode.type
             && this.n.isEqual(mathNode.n)
             && this.d.isEqual(mathNode.d)
         );
