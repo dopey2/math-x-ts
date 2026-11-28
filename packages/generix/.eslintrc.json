@@ -1,6 +1,0 @@
-{
-  "extends": [
-    "../../config/eslint.base.json",
-    "../../config/eslint.docs.json"
-  ]
-}
