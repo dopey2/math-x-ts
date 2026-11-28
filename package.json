@@ -11,7 +11,7 @@
   "scripts": {
     "postinstall": "husky install",
     "clean:lib": "npm run clean:lib -w @math-x-ts/expressions -w @math-x-ts/generix",
-    "build:all": "npm run build -w @math-x-ts/expressions -w @math-x-ts/generix",
+    "build": "npm run build -w @math-x-ts/expressions -w @math-x-ts/generix",
     "lint": "npm run lint -w @math-x-ts/expressions -w @math-x-ts/generix",
     "lint:fix": "npm run lint:fix -w @math-x-ts/expressions -w @math-x-ts/generix",
     "test": "npm run test -w @math-x-ts/expressions -w @math-x-ts/generix",

@@ -9,12 +9,12 @@
     "lib/**/*"
   ],
   "scripts": {
+    "prepublishOnly": "npm run build",
     "clean:lib": "rimraf lib",
     "build": "tsdown",
-    "prepublishOnly": "npm run build",
     "check:types": "tsc --noEmit",
-    "lint": "eslint \"src/**/*.ts\"",
-    "lint:fix": "eslint \"src/**/*.ts\" --fix",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
     "test:unit": "vitest run __tests_unit",
     "test:specs": "vitest run __tests_specs",
     "test": "vitest run",
