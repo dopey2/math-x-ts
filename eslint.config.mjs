@@ -65,6 +65,7 @@ export default defineConfig([
             }],
             "@stylistic/no-multi-spaces": "error",
             "@stylistic/no-multiple-empty-lines": "error",
+            "@stylistic/no-trailing-spaces": "error",
             "@stylistic/operator-linebreak": ["error", "before"],
             "@stylistic/quote-props": ["error", "consistent"],
             "@stylistic/semi": ["error", "always"],
