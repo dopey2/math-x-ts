@@ -1,4 +1,4 @@
-Feature: Step by step fractions
+Feature: Step by step parenthesis
   Check step by step solution for the following expressions
 
   Scenario: Expression "2 * (3 + 4)"

@@ -1,4 +1,4 @@
-Feature: Step by step
+Feature: Step by step negative numbers
   Check step by step solution for the following expressions
 
 
