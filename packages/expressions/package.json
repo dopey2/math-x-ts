@@ -2,18 +2,15 @@
   "private": false,
   "name": "@math-x-ts/expressions",
   "version": "0.0.12",
-  "main": "./lib/cjs/index.js",
-  "module": "./lib/esm/index.js",
-  "types": "lib/types/index.d.ts",
+  "main": "./lib/index.cjs",
+  "module": "./lib/index.mjs",
+  "types": "./lib/index.d.cts",
   "files": [
     "lib/**/*"
   ],
   "scripts": {
     "clean:lib": "rimraf lib",
-    "build:types": "tsc --emitDeclarationOnly --declaration true --outDir lib/types",
-    "build:esm": "tsc --module es2015 --target es5 --outDir lib/esm",
-    "build:cjs": "tsc --module commonjs --target es5 --outDir lib/cjs",
-    "build": "npm run clean:lib && npm run build:types && npm run build:esm && npm run build:cjs",
+    "build": "tsdown",
     "check:types": "tsc --noEmit",
     "lint": "eslint \"src/**/*.ts\"",
     "lint:fix": "eslint \"src/**/*.ts\" --fix",
@@ -24,5 +21,12 @@
     "coverage": "c8 npm run test",
     "npm:publish": "npm publish --access public"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "import": "./lib/index.mjs",
+      "require": "./lib/index.cjs"
+    },
+    "./package.json": "./package.json"
+  }
 }
