@@ -160,6 +160,5 @@
     "import/newline-after-import": ["error", { "count": 2 }],
     "import/no-self-import": "error",
     "import/order": ["error", {"groups": ["builtin", "external", "parent", "sibling", "index"]}]
-  },
-  "ignorePatterns": ["jest.config.*"]
+  }
 }
