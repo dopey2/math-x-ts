@@ -1,6 +1,54 @@
 # Changelog
 
-All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+All notable changes to this project will be documented in this file. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+
+### @math-x-ts/expressions [0.1.0](https://github.com/dopey2/math-x-ts/compare/v0.0.12...v0.1.0) (2026-11-28)
+
+First release of `@math-x-ts/expressions`. It replaces `@math-x-ts/core` and `@math-x-ts/parser` (0.0.12), which are merged into this single package.
+
+#### Expressions
+
+##### ⚠ Breaking changes
+
+* **Package renamed:** install `@math-x-ts/expressions` and import everything from it, instead of `@math-x-ts/core` and `@math-x-ts/parser` ([ba5729e](https://github.com/dopey2/math-x-ts/commit/ba5729e))
+
+  ```ts
+  // before
+  import { parse, evaluate } from '@math-x-ts/parser';
+  import { MathNode, Fraction } from '@math-x-ts/core';
+
+  // after
+  import { parse, evaluate, MathNode, Fraction } from '@math-x-ts/expressions';
+  ```
+
+* **No UMD build:** the `unpkg` field and the `<script>`-tag bundle are removed. Use a CDN that serves ES modules instead (jsDelivr `+esm`, esm.sh) ([e58a839](https://github.com/dopey2/math-x-ts/commit/e58a839))
+* **ES2020:** the build targets ES2020 instead of ES5 ([2887d9c](https://github.com/dopey2/math-x-ts/commit/2887d9c))
+* **No deep imports:** the `exports` map only exposes the package root, so paths like `@math-x-ts/core/lib/cjs/Fraction` no longer resolve ([2887d9c](https://github.com/dopey2/math-x-ts/commit/2887d9c))
+
+##### Features
+
+* Reduce fraction results to lowest terms, with the division by the gcd shown as its own step: `{8} / {6}` → `{8 : 2} / {6 : 2}` → `{4} / {3}` ([5a28476](https://github.com/dopey2/math-x-ts/commit/5a28476))
+* Solve operations on fractions when one of the operands is inside a parenthesis ([2ecd9ba](https://github.com/dopey2/math-x-ts/commit/2ecd9ba))
+* **LaTeX multiplication:** `toTex()` renders `*` as `\times` ([84e5bdd](https://github.com/dopey2/math-x-ts/commit/84e5bdd))
+* **Parentheses around a fraction are removed** when solving, which changes those steps ([2ecd9ba](https://github.com/dopey2/math-x-ts/commit/2ecd9ba))
+
+##### Bug fixes
+
+* Keep the operands in order when the right operand overrides the operator ([2841071](https://github.com/dopey2/math-x-ts/commit/2841071))
+
+#### Dev tools upgrade
+
+Repository-wide changes. They don't affect how the packages are used, except where listed above.
+
+* **Workspaces:** npm workspaces instead of yarn ([a80b0ba](https://github.com/dopey2/math-x-ts/commit/a80b0ba))
+* **Build:** tsdown replaces tsc and webpack ([2887d9c](https://github.com/dopey2/math-x-ts/commit/2887d9c), [8c54e8b](https://github.com/dopey2/math-x-ts/commit/8c54e8b), [e8931e6](https://github.com/dopey2/math-x-ts/commit/e8931e6))
+* **Tests:** Vitest 5 replaces Jest 27, and the Gherkin specs run in Vitest with quickpickle instead of cucumber-js ([c1a0707](https://github.com/dopey2/math-x-ts/commit/c1a0707), [ee439fb](https://github.com/dopey2/math-x-ts/commit/ee439fb), [8989cbc](https://github.com/dopey2/math-x-ts/commit/8989cbc))
+* **Browser tests removed**, together with puppeteer ([4dd2d6f](https://github.com/dopey2/math-x-ts/commit/4dd2d6f), [f0905a1](https://github.com/dopey2/math-x-ts/commit/f0905a1))
+* **TypeScript 5.1** ([bef1cba](https://github.com/dopey2/math-x-ts/commit/bef1cba))
+* **ESLint 10** with a flat config and typescript-eslint 8 ([cfaeb9a](https://github.com/dopey2/math-x-ts/commit/cfaeb9a), [51a79bd](https://github.com/dopey2/math-x-ts/commit/51a79bd))
+* **CI:** a new GitHub Actions workflow runs lint, type check, tests on Node 22, 24 and 26, the build, and a package check ([1bb6f99](https://github.com/dopey2/math-x-ts/commit/1bb6f99))
+* **Shared config:** the base tsconfig lives at the repository root ([5e437bc](https://github.com/dopey2/math-x-ts/commit/5e437bc))
+* **Removed unused tools:** tslint, source-map-support, commitizen, nyc, all-contributors, a duplicate netlify-cli, and the `.npmignore` files ([8e7bc13](https://github.com/dopey2/math-x-ts/commit/8e7bc13), [b9fd677](https://github.com/dopey2/math-x-ts/commit/b9fd677), [dfd3c46](https://github.com/dopey2/math-x-ts/commit/dfd3c46), [dc90ef7](https://github.com/dopey2/math-x-ts/commit/dc90ef7), [01b009b](https://github.com/dopey2/math-x-ts/commit/01b009b), [33845b0](https://github.com/dopey2/math-x-ts/commit/33845b0), [5835086](https://github.com/dopey2/math-x-ts/commit/5835086))
 
 ### [0.0.12](https://github.com/dopey2/math-x-js/compare/v0.0.11...v0.0.12) (2023-05-13)
 
