@@ -21,6 +21,7 @@ jspm_packages/
 lib/
 draft/
 packages/**/lib
+packages/generix/build
 # Local Netlify folder
 .netlify
 
