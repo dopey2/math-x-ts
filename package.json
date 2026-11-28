@@ -58,6 +58,7 @@
     "eslint-plugin-sort-class-members": "^1.15.2",
     "husky": "^7.0.4",
     "jest": "^27.5.1",
+    "quickpickle": "^1.11.2",
     "rimraf": "^3.0.2",
     "standard-version": "^9.5.0",
     "ts-node": "^10.9.1",
