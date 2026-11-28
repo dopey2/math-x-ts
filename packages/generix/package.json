@@ -20,8 +20,8 @@
     "check:types": "tsc --noEmit",
     "lint": "eslint \"src/**/*.ts\"",
     "lint:fix": "eslint \"src/**/*.ts\" --fix",
-    "test": "jest --verbose",
-    "coverage": "c8 npm run test",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
     "check:all": "npm run check:types && npm run lint && npm run test",
     "npm:publish": "npm publish --access public"
   },
