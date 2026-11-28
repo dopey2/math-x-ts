@@ -4,7 +4,6 @@
   "version": "0.0.12",
   "main": "./lib/cjs/index.js",
   "module": "./lib/esm/index.js",
-  "unpkg": "./lib/umd/index.js",
   "types": "lib/types/index.d.ts",
   "files": [
     "lib/**/*"
@@ -14,8 +13,7 @@
     "build:types": "tsc --emitDeclarationOnly --declaration true --outDir lib/types",
     "build:esm": "tsc --module es2015 --target es5 --outDir lib/esm",
     "build:cjs": "tsc --module commonjs --target es5 --outDir lib/cjs",
-    "build:umd": "webpack --config webpack.config.js",
-    "build": "npm run clean:lib && npm run build:types && npm run build:esm && npm run build:cjs && npm run build:umd",
+    "build": "npm run clean:lib && npm run build:types && npm run build:esm && npm run build:cjs",
     "check:types": "tsc --noEmit",
     "lint": "eslint \"src/**/*.ts\"",
     "lint:fix": "eslint \"src/**/*.ts\" --fix",
