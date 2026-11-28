@@ -3,7 +3,7 @@ import Constant from "./Constant";
 import Add from "./Add";
 import Multiply from "./Multiply";
 import Subtract from "./Subtract";
-import { lcm } from "./number-helpers";
+import { gcd, lcm } from "./number-helpers";
 import Divide from "./Divide";
 
 
@@ -18,7 +18,7 @@ export default class Fraction extends MathNode implements ToFraction {
     type = MathNodeType.Fraction;
 
     /**
-     * A fraction is considered as atomic if its results is a Floating number eg: 5 / 3.
+     * A fraction is considered as atomic if it is irreducible and not a whole number eg: 5 / 3.
      */
     isAtomic = false;
 
@@ -53,7 +53,7 @@ export default class Fraction extends MathNode implements ToFraction {
             const NUMERATOR = this.n.value;
             const DENOMINATOR = this.d.value;
             const MODULO = NUMERATOR % DENOMINATOR;
-            this.isAtomic = MODULO !== 0;
+            this.isAtomic = MODULO !== 0 && gcd(NUMERATOR, DENOMINATOR) === 1;
         }
     }
 
@@ -71,9 +71,18 @@ export default class Fraction extends MathNode implements ToFraction {
 
         if (QUOTIENT === Math.floor(QUOTIENT)) {
             return new Constant(QUOTIENT);
-        } else {
-            return new Fraction(n as MathNode, d as MathNode);
         }
+
+        const GCD = gcd(NUMERATOR, DENOMINATOR);
+
+        if (GCD > 1) {
+            return new Fraction(
+                new Divide(n, new Constant(GCD)),
+                new Divide(d, new Constant(GCD))
+            );
+        }
+
+        return new Fraction(n as MathNode, d as MathNode);
     }
 
     /**
@@ -133,6 +142,22 @@ export default class Fraction extends MathNode implements ToFraction {
     };
 
 
+    /**
+     * The next operands when the operation can't be applied to this fraction yet.
+     * The other operand is solved first, this fraction is only stepped (eg: reduced) once the other operand is atomic.
+     *
+     * @param {MathNode} argument The other operand.
+     * @returns {MathNode[]} The next [left, right] operands.
+     */
+    private nextOperands(argument: MathNode): [MathNode, MathNode] {
+        if (!argument.isAtomic) {
+            return [this, argument.next()];
+        }
+
+        return [this.next(), argument];
+    }
+
+
     add(constant: Constant): MathNode;
 
     add(fraction: Fraction): MathNode;
@@ -173,7 +198,7 @@ export default class Fraction extends MathNode implements ToFraction {
             }
         }
 
-        return new Add(this.next(), argument.next());
+        return new Add(...this.nextOperands(argument));
     }
 
 
@@ -219,7 +244,7 @@ export default class Fraction extends MathNode implements ToFraction {
 
         }
 
-        return new Subtract(this.next(), argument.next());
+        return new Subtract(...this.nextOperands(argument));
     };
 
 
@@ -263,7 +288,7 @@ export default class Fraction extends MathNode implements ToFraction {
             );
         }
 
-        return new Multiply(this.next(), argument.next());
+        return new Multiply(...this.nextOperands(argument));
     };
 
 
