@@ -5,7 +5,4 @@ export default {
     ...baseConfig,
     name: packageJson.name,
     displayName: packageJson.name,
-    testPathIgnorePatterns: [
-        "__test_bundle__"
-    ]
 };
