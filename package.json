@@ -26,7 +26,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dopey2/math-x-js.git"
+    "url": "git+https://github.com/dopey2/math-x-ts.git"
   },
   "keywords": [
     "math",
@@ -37,9 +37,9 @@
   "author": "",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/dopey2/math-x-js/issues"
+    "url": "https://github.com/dopey2/math-x-ts/issues"
   },
-  "homepage": "https://github.com/dopey2/math-x-js#readme",
+  "homepage": "https://github.com/dopey2/math-x-ts#readme",
   "devDependencies": {
     "@stylistic/eslint-plugin": "^6.0.1",
     "@vitest/coverage-v8": "^5.1.2",

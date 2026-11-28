@@ -2,6 +2,27 @@
   "private": false,
   "name": "@math-x-ts/expressions",
   "version": "0.0.12",
+  "description": "Parse, evaluate and solve mathematical expressions step by step, with LaTeX output.",
+  "keywords": [
+    "math",
+    "parser",
+    "ast",
+    "expression",
+    "step-by-step",
+    "solver",
+    "fraction",
+    "latex",
+    "education"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dopey2/math-x-ts.git",
+    "directory": "packages/expressions"
+  },
+  "homepage": "https://github.com/dopey2/math-x-ts/blob/main/packages/expressions/README.md",
+  "bugs": {
+    "url": "https://github.com/dopey2/math-x-ts/issues"
+  },
   "main": "./lib/index.cjs",
   "module": "./lib/index.mjs",
   "types": "./lib/index.d.cts",
