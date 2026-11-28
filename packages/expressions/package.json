@@ -1,7 +1,7 @@
 {
   "private": false,
   "name": "@math-x-ts/expressions",
-  "version": "0.0.12",
+  "version": "0.1.0",
   "description": "Parse, evaluate and solve mathematical expressions step by step, with LaTeX output.",
   "keywords": [
     "math",
