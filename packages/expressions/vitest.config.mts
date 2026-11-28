@@ -5,7 +5,7 @@ export default defineConfig({
     plugins: [quickpickle()],
     test: {
         include: ['__tests_unit/**/*.test.ts', '__tests_specs/features/**/*.feature'],
-        setupFiles: ['__tests_specs/step_definitions/step_by_step.steps.ts'],
+        setupFiles: ['__tests_specs/definitions/expression.ts'],
         globals: true,
         coverage: {
             provider: 'v8',

@@ -3,17 +3,17 @@ import { Given, When, Then } from 'quickpickle';
 import { parse, evaluate, solve, MathNode } from '../../src';
 
 
-interface StepByStepWorld {
+interface ExpressionWorld {
     expression: string;
     mathNode: MathNode;
     steps: MathNode[];
 }
 
-Given('the expression {string}', (world: StepByStepWorld, expression: string) => {
+Given('the expression {string}', (world: ExpressionWorld, expression: string) => {
     world.expression = expression;
 });
 
-When('the expression is parsed', (world: StepByStepWorld) => {
+When('the expression is parsed', (world: ExpressionWorld) => {
     world.mathNode = parse(world.expression);
     world.steps = world.mathNode.solveAll();
 });
@@ -24,22 +24,22 @@ When('the expression is parsed', (world: StepByStepWorld) => {
  * For example "4 / 2" when parsed is "{4} / {2}"
  * Then both expression when parsed should have deep equals nodes
  */
-Then('the parsed expression should be isometric', (world: StepByStepWorld) => {
+Then('the parsed expression should be isometric', (world: ExpressionWorld) => {
     assert.deepStrictEqual(
         world.mathNode.toJson(),
         parse(world.mathNode.toString()).toJson()
     );
 });
 
-Then('the string output should be {string}', (world: StepByStepWorld, result: string) => {
+Then('the string output should be {string}', (world: ExpressionWorld, result: string) => {
     assert.strictEqual(world.mathNode.toString(), result);
 });
 
-Then('step {int} should be {string}', (world: StepByStepWorld, step: number, result: string) => {
+Then('step {int} should be {string}', (world: ExpressionWorld, step: number, result: string) => {
     assert.strictEqual(world.steps[step].toString(), result);
 });
 
-Then('step {int} should be atomic', (world: StepByStepWorld, step: number) => {
+Then('step {int} should be atomic', (world: ExpressionWorld, step: number) => {
     assert.strictEqual(world.steps[step].isAtomic, true);
     assert.strictEqual(world.steps[step + 1], undefined);
 
