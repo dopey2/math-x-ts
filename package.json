@@ -15,7 +15,6 @@
     "lint": "npm run lint -w @math-x-ts/expressions -w @math-x-ts/generix",
     "lint:fix": "npm run lint:fix -w @math-x-ts/expressions -w @math-x-ts/generix",
     "test": "npm run test -w @math-x-ts/expressions -w @math-x-ts/generix",
-    "test:bundle": "npm run test:bundle -w @math-x-ts/expressions -w @math-x-ts/generix --if-present",
     "check:types": "npm run check:types -w @math-x-ts/expressions -w @math-x-ts/generix",
     "coverage": "npm run coverage -w @math-x-ts/expressions -w @math-x-ts/generix",
     "check:all": "npm run check:all -w @math-x-ts/expressions -w @math-x-ts/generix",

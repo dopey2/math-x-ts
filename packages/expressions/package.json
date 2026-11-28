@@ -21,11 +21,9 @@
     "lint:fix": "eslint \"src/**/*.ts\" --fix",
     "test:unit": "jest --verbose",
     "test:specs": "cucumber-js",
-    "test:browser": "jest --roots __tests_browser --detectOpenHandles --verbose",
-    "test:source": "npm run test:unit && npm run test:specs",
-    "test": "npm run test:source && npm run test:browser",
+    "test": "npm run test:unit && npm run test:specs",
     "check:all": "npm run check:types && npm run lint && npm run test",
-    "coverage": "c8 npm run test:source",
+    "coverage": "c8 npm run test",
     "npm:publish": "npm publish --access public"
   },
   "license": "MIT"

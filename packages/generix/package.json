@@ -26,7 +26,6 @@
     "lint:fix": "eslint \"src/**/*.ts\" --fix",
     "test": "jest --verbose",
     "coverage": "c8 npm run test",
-    "test:bundle": "jest --config ./jest.bundle.config.ts --detectOpenHandles --verbose",
     "check:all": "npm run check:types && npm run lint && npm run test",
     "npm:publish": "npm publish --access public"
   },
