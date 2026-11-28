@@ -132,9 +132,9 @@ export default class Fraction extends MathNode implements ToFraction {
         ];
     };
 
-     
+
     add(constant: Constant): MathNode;
-     
+
     add(fraction: Fraction): MathNode;
     /**
      * This function override the addition operator for fractions.
@@ -176,9 +176,9 @@ export default class Fraction extends MathNode implements ToFraction {
         return new Add(this.next(), argument.next());
     }
 
-     
+
     subtract(constant: Constant): MathNode;
-     
+
     subtract(fraction: Fraction): MathNode;
     /**
      * This function override the subtraction operator for fractions.
@@ -222,9 +222,9 @@ export default class Fraction extends MathNode implements ToFraction {
         return new Subtract(this.next(), argument.next());
     };
 
-     
+
     multiply(constant: Constant): MathNode;
-     
+
     multiply(fraction: Fraction): MathNode;
     /**
      * This function override the multiplication for fractions.
@@ -266,9 +266,9 @@ export default class Fraction extends MathNode implements ToFraction {
         return new Multiply(this.next(), argument.next());
     };
 
-     
+
     divide(constant: Constant): MathNode;
-     
+
     divide(fraction: Fraction): MathNode;
     /**
      * This function override the division for fractions.

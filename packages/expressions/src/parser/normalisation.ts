@@ -44,7 +44,7 @@ export const normalizeNegativeNumbers = (arr: string[]) => {
                 if(mid.length === 2 && mid[0] === "-" && isNumber(mid[1])) {
                     mid = [mid.join("")];
                 }
-                
+
                 const right = symbols.slice(NEXT_NUMBER_INDEX + 1, symbols.length);
 
                 symbols = [...left, '(' , ...mid, ')', ...right];

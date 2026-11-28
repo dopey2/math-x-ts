@@ -1,7 +1,7 @@
 import {
     Add,
     Constant,
-    Divide, 
+    Divide,
     Equal,
     Exponent,
     Fraction,
@@ -9,7 +9,7 @@ import {
     Multiply,
     Negative,
     Parenthesis,
-    Subtract, 
+    Subtract,
     Variable
 } from "../math-node";
 
