@@ -1,14 +1,16 @@
 import {
     Add,
     Constant,
-    Divide, Equal,
+    Divide, 
+    Equal,
     Exponent,
     Fraction,
     MathNode,
     Multiply,
     Negative,
     Parenthesis,
-    Subtract, Variable
+    Subtract, 
+    Variable
 } from "../math-node";
 
 import { normalize } from "./normalisation";

@@ -143,12 +143,12 @@ export default abstract class BaseOperation extends MathNode {
      *
      * @protected
      */
-    protected abstract concreteNext(): MathNode
+    protected abstract concreteNext(): MathNode;
     /**
      * Each subclass should implement its own operation.
      *
      * @param {number} left
      * @param {number} right
      */
-    abstract operation(left: number, right: number): number
+    abstract operation(left: number, right: number): number;
 }
