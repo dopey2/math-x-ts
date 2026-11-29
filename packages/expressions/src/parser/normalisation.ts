@@ -13,12 +13,35 @@ const findNextNumberIndex = (symbols: string[], startIndex = 0) => {
     return nextNumberIndex;
 };
 
+/**
+ * @param {string[]} symbols An array of symbols.
+ * @param {number} openIndex The index of an opening "(".
+ * @returns {number} The index of its closing ")", or -1 when it isn't closed.
+ */
+const findClosingParenthesisIndex = (symbols: string[], openIndex: number) => {
+    let depth = 0;
+
+    for(let i = openIndex; i < symbols.length; i++) {
+        if(symbols[i] === "(") {
+            depth++;
+        }
+        if(symbols[i] === ")") {
+            depth--;
+            if(depth === 0) {
+                return i;
+            }
+        }
+    }
+
+    return -1;
+};
+
 
 /**
  * Surround with bracket negative numbers
  * If at the beginning of the expression ex: "-2 +3" becomes "{-2} + 3"
  * If after operator ex:  "2 * -3" becomes "2 * {-3}"
- * Except in front of parenthesis
+ * In front of parenthesis after an operator ex: "2 * -(2 + 3)" becomes "2 * {-(2 + 3)}"
  * @param {string[]} arr An array of symbols
  */
 export const normalizeNegativeNumbers = (arr: string[]) => {
@@ -30,6 +53,22 @@ export const normalizeNegativeNumbers = (arr: string[]) => {
         const nextSymbol = symbols[i + 1];
 
         if(symbol === '-') {
+            // The group doesn't create a node, so it prints back as "2 * -(2 + 3)"
+            if(isOperator(lastSymbol) && nextSymbol === "(") {
+                const CLOSING_INDEX = findClosingParenthesisIndex(symbols, i + 1);
+
+                if(CLOSING_INDEX !== -1) {
+                    symbols = [
+                        ...symbols.slice(0, i),
+                        "{",
+                        ...symbols.slice(i, CLOSING_INDEX + 1),
+                        "}",
+                        ...symbols.slice(CLOSING_INDEX + 1)
+                    ];
+                    continue;
+                }
+            }
+
             if(
                 (isOperator(lastSymbol))
                 && !(nextSymbol && (nextSymbol === "("))

@@ -193,3 +193,42 @@ Feature: Step by step negative numbers
     Then step 1 should be "{-3 * 5} / {2}"
     Then step 2 should be "{-15} / {2}"
     And step 2 should be the last step
+
+  Scenario: Expression "2 * -(2 + 3)" (minus in front of parenthesis after an operator)
+    Given the expression "2 * -(2 + 3)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 * -(2 + 3)"
+    Then step 1 should be "2 * -(5)"
+    Then step 2 should be "2 * (-5)"
+    Then step 3 should be "-10"
+    And step 3 should be atomic
+
+  Scenario: Expression "1 - -(2 + 3)" (minus in front of parenthesis after an operator)
+    Given the expression "1 - -(2 + 3)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "1 - -(2 + 3)"
+    Then step 1 should be "1 - -(5)"
+    Then step 2 should be "1 - (-5)"
+    Then step 3 should be "6"
+    And step 3 should be atomic
+
+  Scenario: Expression "2 + -(3)" (minus in front of parenthesis after an operator)
+    Given the expression "2 + -(3)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 + -(3)"
+    Then step 1 should be "2 + (-3)"
+    Then step 2 should be "-1"
+    And step 2 should be atomic
+
+  Scenario: Expression "2 * -(3 ^ 2)" (minus in front of a power in parenthesis)
+    Given the expression "2 * -(3 ^ 2)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 * -(3 ^ {2})"
+    Then step 1 should be "2 * -(9)"
+    Then step 2 should be "2 * (-9)"
+    Then step 3 should be "-18"
+    And step 3 should be atomic
