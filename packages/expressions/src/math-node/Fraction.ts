@@ -277,7 +277,7 @@ export default class Fraction extends MathNode implements ToFraction {
 
             return new Fraction(
                 new Multiply(this.n, argument),
-                new Multiply(this.d, argument)
+                this.d
             );
         }
 
