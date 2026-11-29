@@ -1,6 +1,7 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
+const path = require('path');
 const lightCodeTheme = require('prism-react-renderer/themes/github');
 const darkCodeTheme = require('prism-react-renderer/themes/dracula');
 
@@ -15,6 +16,20 @@ const config = {
     favicon: 'img/favicon.ico',
     organizationName: 'https://github.com/dopey2',
     projectName: 'math-x-ts',
+
+    plugins: [
+        // Load the library from its source, so changes to it show up in the live example without a build
+        () => ({
+            name: 'math-x-ts-expressions-source',
+            configureWebpack: () => ({
+                resolve: {
+                    alias: {
+                        '@math-x-ts/expressions': path.resolve(__dirname, '../expressions/src'),
+                    },
+                },
+            }),
+        })
+    ],
 
     presets: [
         [

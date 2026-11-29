@@ -1,6 +1,6 @@
 import React from 'react';
 import introJs from 'intro.js';
-import { parse } from '../../../expressions';
+import { parse } from '@math-x-ts/expressions';
 import ExpressionSolver from './ExpressionSolver/ExpressionSolver';
 import LiveDemoTopBar from './LiveDemoTopBar/LiveDemoTopBar';
 import 'intro.js/introjs.css';

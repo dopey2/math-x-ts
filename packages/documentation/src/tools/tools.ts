@@ -1,4 +1,4 @@
-import { MathNode, MathNodeType } from "@math-x-ts/core";
+import { MathNode, MathNodeType } from "@math-x-ts/expressions";
 
 
 const getMermaidForType = (jsonNode, nodeName: string) => {

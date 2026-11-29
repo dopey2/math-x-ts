@@ -3,7 +3,7 @@
 import React from 'react';
 import clsx from "clsx";
 import CodeBlock from '@theme/CodeBlock';
-import { MathNode } from '@math-x-ts/core';
+import { MathNode } from '@math-x-ts/expressions';
 import Katex from '../Katex/Katex';
 import './expression-solver.css';
 import Mermaid from "../Mermaid/Mermaid";

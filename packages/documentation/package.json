@@ -17,8 +17,7 @@
   "dependencies": {
     "@docusaurus/core": "^2.4.1",
     "@docusaurus/preset-classic": "^2.4.1",
-    "@math-x-ts/core": "0.0.12",
-    "@math-x-ts/parser": "0.0.12",
+    "@math-x-ts/expressions": "*",
     "@mdx-js/react": "^1.6.21",
     "clsx": "^1.1.1",
     "intro.js": "^5.0.0",
