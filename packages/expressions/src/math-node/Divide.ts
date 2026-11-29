@@ -25,6 +25,10 @@ export default class Divide extends BaseOperation {
      * @inheritDoc
      */
     next(): MathNode {
+        if(this.left instanceof Constant && this.right instanceof Constant) {
+            return this.divideConstants(this.left, this.right);
+        }
+
         if(this.left instanceof Constant && this.right instanceof Fraction) {
             if(!this.right.isAtomic) {
                 return new Divide(this.left, this.right.next());
@@ -44,7 +48,7 @@ export default class Divide extends BaseOperation {
             const [leftNode, rightNode] = super.getConstantsFromParenthesis();
 
             if(leftNode instanceof Constant && rightNode instanceof Constant) {
-                return new Constant(leftNode.value / rightNode.value);
+                return this.divideConstants(leftNode, rightNode);
             }
 
             return new Divide(this.left.next(), this.right.next());
@@ -52,6 +56,28 @@ export default class Divide extends BaseOperation {
 
         return this;
     };
+
+    /**
+     * Divide 2 constants. An uneven division of integers gives a fraction instead of a decimal:
+     * 9 : 4 becomes {9} / {4}. The sign goes in the numerator: 9 : -4 becomes {-9} / {4}.
+     *
+     * @param {Constant} left The dividend.
+     * @param {Constant} right The divisor.
+     * @returns {MathNode} A constant, or a fraction when the division isn't even.
+     */
+    private divideConstants(left: Constant, right: Constant): MathNode {
+        const IS_UNEVEN = Number.isInteger(left.value)
+            && Number.isInteger(right.value)
+            && right.value !== 0
+            && left.value % right.value !== 0;
+
+        if(!IS_UNEVEN) {
+            return new Constant(left.value / right.value);
+        }
+
+        const SIGN = right.value < 0 ? -1 : 1;
+        return new Fraction(new Constant(SIGN * left.value), new Constant(SIGN * right.value));
+    }
 
     /**
      * Return the division between left and right.
