@@ -120,3 +120,52 @@ Feature: Step by step parenthesis
     Then step 1 should be "2 * 4 + 6"
     Then step 2 should be "8 + 6"
     Then last step should be "14"
+
+  Scenario: Expression "2 - (3 - 5)" (a parenthesis gives a negative after a minus)
+    Given the expression "2 - (3 - 5)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 - (3 - 5)"
+    Then step 1 should be "2 - (-2)"
+    Then step 2 should be "2 + 2"
+    Then last step should be "4"
+
+  Scenario: Expression "2 * (3 - 5)" (a parenthesis gives a negative after a product)
+    Given the expression "2 * (3 - 5)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 * (3 - 5)"
+    Then step 1 should be "2 * (-2)"
+    Then last step should be "-4"
+
+  Scenario: Expression "((1 + 2))" (redundant nested parenthesis)
+    Given the expression "((1 + 2))"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "((1 + 2))"
+    Then last step should be "3"
+
+  Scenario: Expression "12 : (2 + 1)" (divisor in parenthesis)
+    Given the expression "12 : (2 + 1)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "12 : (2 + 1)"
+    Then step 1 should be "12 : 3"
+    Then last step should be "4"
+
+  Scenario: Expression "(8 - 2) : (1 + 2)" (both sides of a division in parenthesis)
+    Given the expression "(8 - 2) : (1 + 2)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "(8 - 2) : (1 + 2)"
+    Then step 1 should be "6 : 3"
+    Then last step should be "2"
+
+  Scenario: Expression "(2 + 3) * 4 - (1 + 1) ^ 2" (parenthesis, product and power)
+    Given the expression "(2 + 3) * 4 - (1 + 1) ^ 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "(2 + 3) * 4 - (1 + 1) ^ {2}"
+    Then step 1 should be "5 * 4 - 2 ^ {2}"
+    Then step 2 should be "20 - 4"
+    Then last step should be "16"
