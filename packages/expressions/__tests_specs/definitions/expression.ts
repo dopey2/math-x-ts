@@ -36,10 +36,19 @@ Then('the string output should be {string}', (world: ExpressionWorld, result: st
 });
 
 Then('step {int} should be {string}', (world: ExpressionWorld, step: number, result: string) => {
+    assert.ok(
+        world.steps[step],
+        `There is no step ${step}, solving stopped at step ${world.steps.length - 1}: "${world.steps[world.steps.length - 1]}"`
+    );
     assert.strictEqual(world.steps[step].toString(), result);
 });
 
-Then('step {int} should be atomic', (world: ExpressionWorld, step: number) => {
+Then('step {int} should be the last step', (world: ExpressionWorld, step: number) => {
+    assert.strictEqual(world.steps[step].isAtomic, true);
+    assert.strictEqual(world.steps[step + 1], undefined);
+});
+
+Then('step {int} should be atomic',(world: ExpressionWorld, step: number) => {
     assert.strictEqual(world.steps[step].isAtomic, true);
     assert.strictEqual(world.steps[step + 1], undefined);
 

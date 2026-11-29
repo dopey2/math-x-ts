@@ -92,13 +92,24 @@ export default abstract class MathNode {
      * This function aims to solve the node step by step.
      * It calls the next() function until the node is atomic.
      *
+     * Solving stops early when a step is identical to the previous one, since it would never finish.
+     * In that case the last returned step is not atomic.
+     *
      * @returns {MathNode[]} - Each step.
      */
     public solveAll(): MathNode[] {
         const steps: MathNode[] = [this];
-        while (!steps[steps.length - 1].isAtomic) {
-            const expression = steps[steps.length - 1].next();
-            steps.push(expression);
+        let current: MathNode = this;
+
+        while (!current.isAtomic) {
+            const next = current.next();
+
+            if (JSON.stringify(next.toJson()) === JSON.stringify(current.toJson())) {
+                break;
+            }
+
+            steps.push(next);
+            current = next;
         }
 
         return steps;
