@@ -18,7 +18,11 @@ When('the expression is parsed', (world: ExpressionWorld) => {
     world.steps = world.mathNode.solveAll();
 });
 
-Then('parsing should fail with {string}', (world: ExpressionWorld, message: string) => {
+Then('the expression should evaluate to {float}', (world: ExpressionWorld, result: number) => {
+    assert.strictEqual(evaluate(world.expression), result);
+});
+
+Then('parsing should fail with {string}',(world: ExpressionWorld, message: string) => {
     assert.throws(() => parse(world.expression), { message });
 });
 

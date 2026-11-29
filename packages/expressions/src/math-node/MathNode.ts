@@ -156,11 +156,20 @@ export default abstract class MathNode {
     };
 
     /**
+     * The node as a number, when it has one.
+     *
+     * @returns {number | null} The value of a constant, null for any other node.
+     */
+    public numericValue(): number | null {
+        return this.value;
+    }
+
+    /**
      * Solve the node until it is atomic and return its value.
      *
      * @returns {number | NaN} The value of the node.
      */
     public evaluate(): number {
-        return this.solve().value ?? NaN;
+        return this.solve().numericValue() ?? NaN;
     }
 }

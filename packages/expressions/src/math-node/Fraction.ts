@@ -328,6 +328,17 @@ export default class Fraction extends MathNode implements ToFraction {
 
 
     /**
+     * @returns {number | null} The numerator divided by the denominator, null when they aren't constants.
+     */
+    public numericValue(): number | null {
+        if (this.n instanceof Constant && this.d instanceof Constant) {
+            return this.n.value / this.d.value;
+        }
+
+        return null;
+    }
+
+    /**
      * Return the fraction numerator.
      *
      * @returns {MathNode} The numerator.
