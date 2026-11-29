@@ -118,6 +118,12 @@ export const normalizeNegativeNumbers = (arr: string[]) => {
                     symbols = [...symbols.slice(0, i + 1), symbols[i + 2], ...symbols.slice(i + 4)];
                 }
 
+                // A negative exponent keeps its sign inside: "2 ^ -1" becomes "2 ^ {-1}"
+                if(lastSymbol === "^" && isNumber(symbols[i + 1])) {
+                    symbols = [...symbols.slice(0, i), `-${symbols[i + 1]}`, ...symbols.slice(i + 2)];
+                    continue;
+                }
+
                 // A negative fraction numerator keeps its sign inside: "2 - -3 / 2" becomes "2 - {-3} / {2}"
                 if(isNumber(symbols[i + 1]) && symbols[i + 2] === "/" && lastSymbol !== "^" && lastSymbol !== "/") {
                     symbols = [...symbols.slice(0, i), `-${symbols[i + 1]}`, ...symbols.slice(i + 2)];

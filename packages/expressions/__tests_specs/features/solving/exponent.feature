@@ -88,3 +88,34 @@
     Then step 0 in tex should be "(-2)^{3} + 1"
     Then step 1 should be "-8 + 1"
     Then last step should be "-7"
+
+  Scenario: Expression "2 ^ -1" (negative exponent)
+    Given the expression "2 ^ -1"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 ^ {-1}"
+    Then step 0 in tex should be "2^{-1}"
+    Then last step should be "0.5"
+
+  Scenario: Expression "2 ^ -{1}" (negative exponent in brackets)
+    Given the expression "2 ^ -{1}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 ^ {-1}"
+    Then last step should be "0.5"
+
+  Scenario: Expression "2 ^ -1 + 1" (negative exponent inside an expression)
+    Given the expression "2 ^ -1 + 1"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 ^ {-1} + 1"
+    Then step 1 should be "0.5 + 1"
+    Then last step should be "1.5"
+
+  Scenario: Expression "{-2} ^ -1" (negative base and negative exponent)
+    Given the expression "{-2} ^ -1"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{-2} ^ {-1}"
+    Then step 0 in tex should be "(-2)^{-1}"
+    Then last step should be "-0.5"
