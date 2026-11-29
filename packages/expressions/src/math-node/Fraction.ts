@@ -317,6 +317,11 @@ export default class Fraction extends MathNode implements ToFraction {
         }
 
         if(argument instanceof Constant) {
+            // Simplify first: {18} / {2} : 3 becomes 9 : 3 rather than {18} / {2} * {1} / {3}
+            if(this.n instanceof Constant && this.d instanceof Constant && !this.isAtomic) {
+                return new Divide(this.solveForConstant(this.n, this.d), argument);
+            }
+
             argument = argument.toFraction();
         }
 

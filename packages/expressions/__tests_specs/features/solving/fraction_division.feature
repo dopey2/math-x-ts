@@ -54,6 +54,38 @@ Feature: Division with fractions
 
   # A fraction divided by a constant or a fraction
 
+  Scenario: Expression "{18} / {2} : 3" (the fraction reduces to a whole number first)
+    Given the expression "{18} / {2} : 3"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{18} / {2} : 3"
+    Then step 1 should be "9 : 3"
+    Then step 2 should be "3"
+    And step 2 should be atomic
+
+  Scenario: Expression "{18} / {2} : 4" (reduces first, the uneven division gives a fraction)
+    Given the expression "{18} / {2} : 4"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{18} / {2} : 4"
+    Then step 1 should be "9 : 4"
+    Then step 2 should be "{9} / {4}"
+    And step 2 should be the last step
+
+  Scenario: Expression "{6} / {4} : 3" (the fraction is reduced before the inversion)
+    Given the expression "{6} / {4} : 3"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{6} / {4} : 3"
+    Then step 1 should be "{6 : 2} / {4 : 2} : 3"
+    Then step 2 should be "{3} / {2} : 3"
+    Then step 3 should be "{3} / {2} * {1} / {3}"
+    Then step 4 should be "{3 * 1} / {2 * 3}"
+    Then step 5 should be "{3} / {6}"
+    Then step 6 should be "{3 : 3} / {6 : 3}"
+    Then step 7 should be "{1} / {2}"
+    And step 7 should be the last step
+
   Scenario: Expression "{3} / {2} : 6"
     Given the expression "{3} / {2} : 6"
     When the expression is parsed
