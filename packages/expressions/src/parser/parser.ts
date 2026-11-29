@@ -130,6 +130,11 @@ const buildMathNode: (symbols: string[]) => MathNode = (symbols: string[]) => {
 
     const OPERATOR_INDEX = findLastLowestPriorityOperator(symbols);
 
+    // Nothing to split on (eg: mismatched brackets): the symbols can't be parsed
+    if(OPERATOR_INDEX === -1) {
+        throw Error("Parse error");
+    }
+
     const operator = symbols[OPERATOR_INDEX];
     const leftString = symbols.slice(0, OPERATOR_INDEX);
     const rightString = symbols.slice(OPERATOR_INDEX + 1, symbols.length);

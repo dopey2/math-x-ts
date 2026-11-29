@@ -18,6 +18,10 @@ When('the expression is parsed', (world: ExpressionWorld) => {
     world.steps = world.mathNode.solveAll();
 });
 
+Then('parsing should fail with {string}', (world: ExpressionWorld, message: string) => {
+    assert.throws(() => parse(world.expression), { message });
+});
+
 /**
  * Since there are 2 syntax: the normalized syntax and the non normalized one
  * We must make sure that both syntax produce the same math node
