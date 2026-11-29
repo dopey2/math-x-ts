@@ -7,6 +7,8 @@ interface ExpressionWorld {
     expression: string;
     mathNode: MathNode;
     steps: MathNode[];
+    // The highest step number checked so far, so "last step" can check that nothing comes in between
+    lastCheckedStep?: number;
 }
 
 Given('the expression {string}', (world: ExpressionWorld, expression: string) => {
@@ -49,23 +51,32 @@ Then('step {int} should be {string}', (world: ExpressionWorld, step: number, res
         `There is no step ${step}, solving stopped at step ${world.steps.length - 1}: "${world.steps[world.steps.length - 1]}"`
     );
     assert.strictEqual(world.steps[step].toString(), result);
+    world.lastCheckedStep = Math.max(world.lastCheckedStep ?? -1, step);
 });
 
 Then('step {int} in tex should be {string}', (world: ExpressionWorld, step: number, result: string) => {
     assert.ok(world.steps[step], `There is no step ${step}`);
     assert.strictEqual(world.steps[step].toTex(), result);
+    world.lastCheckedStep = Math.max(world.lastCheckedStep ?? -1, step);
 });
 
-Then('step {int} should be the last step', (world: ExpressionWorld, step: number) => {
-    assert.strictEqual(world.steps[step].isAtomic, true);
-    assert.strictEqual(world.steps[step + 1], undefined);
-});
+/**
+ * The last step comes right after the last numbered step checked, and solving is finished there.
+ * evaluate() and solve() must agree with it.
+ */
+Then('last step should be {string}', (world: ExpressionWorld, result: string) => {
+    const LAST_INDEX = world.steps.length - 1;
+    const EXPECTED_INDEX = (world.lastCheckedStep ?? -1) + 1;
+    const lastStep = world.steps[LAST_INDEX];
 
-Then('step {int} should be atomic',(world: ExpressionWorld, step: number) => {
-    assert.strictEqual(world.steps[step].isAtomic, true);
-    assert.strictEqual(world.steps[step + 1], undefined);
+    assert.strictEqual(
+        LAST_INDEX,
+        EXPECTED_INDEX,
+        `Expected the last step to be step ${EXPECTED_INDEX}, but solving stopped at step ${LAST_INDEX}: "${lastStep}"`
+    );
+    assert.strictEqual(lastStep.toString(), result);
+    assert.strictEqual(lastStep.isAtomic, true);
 
-    // Also checking that evaluate & solve functions are working correctly
-    assert.strictEqual(evaluate(world.expression), world.steps[step].value);
-    assert.strictEqual(solve(world.expression).value, world.steps[step].value);
+    assert.strictEqual(solve(world.expression).toString(), result);
+    assert.ok(Object.is(evaluate(world.expression), lastStep.numericValue() ?? NaN));
 });

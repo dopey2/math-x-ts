@@ -6,16 +6,14 @@ Feature: Step by step negative numbers
     Given the expression "-5"
     When the expression is parsed
     Then the parsed expression should be isometric
-    Then step 0 should be "-5"
-    And step 0 should be atomic
+    Then last step should be "-5"
 
   Scenario: Expression "--5"
     Given the expression "--5"
     When the expression is parsed
     Then the parsed expression should be isometric
     Then step 0 should be "-(-5)"
-    Then step 1 should be "5"
-    And step 1 should be atomic
+    Then last step should be "5"
 
   Scenario: Expression "---5"
     Given the expression "---5"
@@ -23,8 +21,7 @@ Feature: Step by step negative numbers
     Then the parsed expression should be isometric
     Then step 0 should be "-(-(-5))"
     Then step 1 should be "-(5)"
-    Then step 2 should be "-5"
-    And step 2 should be atomic
+    Then last step should be "-5"
 
   Scenario: Expression "-(-(-(-(5))))"
     Given the expression "-(-(-(-(5))))"
@@ -34,7 +31,7 @@ Feature: Step by step negative numbers
     Then step 1 should be "-(-(-(-5)))"
     Then step 2 should be "-(-(5))"
     Then step 3 should be "-(-5)"
-    Then step 4 should be "5"
+    Then last step should be "5"
 
   Scenario: Expression "-(-(-(-(-5))))"
     Given the expression "-(-(-(-(-5))))"
@@ -44,7 +41,7 @@ Feature: Step by step negative numbers
     Then step 1 should be "-(-(-(5)))"
     Then step 2 should be "-(-(-5))"
     Then step 3 should be "-(5)"
-    Then step 4 should be "-5"
+    Then last step should be "-5"
 
   Scenario: Expression "3 + -2"
     Given the expression "3 + -2"
@@ -52,7 +49,7 @@ Feature: Step by step negative numbers
     Then the parsed expression should be isometric
     Then step 0 should be "3 + (-2)"
     Then step 1 should be "3 - 2"
-    Then step 2 should be "1"
+    Then last step should be "1"
 
   Scenario: Expression "3 - -2"
     Given the expression "3 - -2"
@@ -60,21 +57,21 @@ Feature: Step by step negative numbers
     Then the parsed expression should be isometric
     Then step 0 should be "3 - (-2)"
     Then step 1 should be "3 + 2"
-    Then step 2 should be "5"
+    Then last step should be "5"
 
   Scenario: Expression "3 * -2"
     Given the expression "3 * -2"
     When the expression is parsed
     Then the parsed expression should be isometric
     Then step 0 should be "3 * (-2)"
-    Then step 1 should be "-6"
+    Then last step should be "-6"
 
   Scenario: Expression "4 : -2"
     Given the expression "4 : -2"
     When the expression is parsed
     Then the parsed expression should be isometric
     Then step 0 should be "4 : (-2)"
-    Then step 1 should be "-2"
+    Then last step should be "-2"
 
   Scenario: Expression "-(2 + 3)"
     Given the expression "-(2 + 3)"
@@ -82,7 +79,7 @@ Feature: Step by step negative numbers
     Then the parsed expression should be isometric
     Then step 0 should be "-(2 + 3)"
     Then step 1 should be "-(5)"
-    Then step 2 should be "-5"
+    Then last step should be "-5"
 
   Scenario: Expression "-(-(3 + 3))"
     Given the expression "-(-(3 + 3))"
@@ -91,7 +88,7 @@ Feature: Step by step negative numbers
     Then step 0 should be "-(-(3 + 3))"
     Then step 1 should be "-(-(6))"
     Then step 2 should be "-(-6)"
-    Then step 3 should be "6"
+    Then last step should be "6"
 
   Scenario: Expression "-(-(-5 + 3))"
     Given the expression "-(-(-5 + 3))"
@@ -100,7 +97,7 @@ Feature: Step by step negative numbers
     Then step 0 should be "-(-(-5 + 3))"
     Then step 1 should be "-(-(-2))"
     Then step 2 should be "-(2)"
-    Then step 3 should be "-2"
+    Then last step should be "-2"
 
   Scenario: Expression "-(-(5 - 9))"
     Given the expression "-(-(5 - 9))"
@@ -109,7 +106,7 @@ Feature: Step by step negative numbers
     Then step 0 should be "-(-(5 - 9))"
     Then step 1 should be "-(-(-4))"
     Then step 2 should be "-(4)"
-    Then step 3 should be "-4"
+    Then last step should be "-4"
 
   Scenario: Expression "-(12 + 3) - (12 - 7)"
     Given the expression "-(12 + 3) - (12 - 7)"
@@ -118,36 +115,32 @@ Feature: Step by step negative numbers
     Then step 0 should be "-(12 + 3) - (12 - 7)"
     Then step 1 should be "-(15) - 5"
     Then step 2 should be "-15 - 5"
-    Then step 3 should be "-20"
+    Then last step should be "-20"
 
   Scenario: Expression "{-5}"
     Given the expression "{-5}"
     When the expression is parsed
     Then the parsed expression should be isometric
-    Then step 0 should be "-5"
-    And step 0 should be atomic
+    Then last step should be "-5"
 
   Scenario: Expression "{-{-5}}"
     Given the expression "{-{-5}}"
     When the expression is parsed
     Then step 0 should be "--5"
-    Then step 1 should be "5"
-    And step 1 should be atomic
+    Then last step should be "5"
 
   Scenario: Expression "{-{-{-5}}}"
     Given the expression "{-{-{-5}}}"
     When the expression is parsed
     Then step 0 should be "---5"
-    Then step 1 should be "-5"
-    And step 1 should be atomic
+    Then last step should be "-5"
 
   Scenario: Expression "-{3} / {2}" (negative irreducible fraction)
     Given the expression "-{3} / {2}"
     When the expression is parsed
     Then the parsed expression should be isometric
     Then step 0 should be "-{3} / {2}"
-    Then step 1 should be "{-3} / {2}"
-    And step 1 should be the last step
+    Then last step should be "{-3} / {2}"
 
   Scenario: Expression "-6 / 4" (negative fraction that reduces to a fraction)
     Given the expression "-6 / 4"
@@ -155,8 +148,7 @@ Feature: Step by step negative numbers
     Then the parsed expression should be isometric
     Then step 0 should be "-{6} / {4}"
     Then step 1 should be "-{6 : 2} / {4 : 2}"
-    Then step 2 should be "{-3} / {2}"
-    And step 2 should be the last step
+    Then last step should be "{-3} / {2}"
 
   Scenario: Expression "-3 * {3} / {2}" (negative of a fraction times a constant)
     Given the expression "-3 * {3} / {2}"
@@ -164,16 +156,14 @@ Feature: Step by step negative numbers
     Then the parsed expression should be isometric
     Then step 0 should be "-3 * {3} / {2}"
     Then step 1 should be "-{3 * 3} / {2}"
-    Then step 2 should be "{-9} / {2}"
-    And step 2 should be the last step
+    Then last step should be "{-9} / {2}"
 
   Scenario: Expression "-{4} / {2}" (negative fraction that reduces to a whole number)
     Given the expression "-{4} / {2}"
     When the expression is parsed
     Then the parsed expression should be isometric
     Then step 0 should be "-{4} / {2}"
-    Then step 1 should be "-2"
-    And step 1 should be atomic
+    Then last step should be "-2"
 
   Scenario: Expression "2 - -3 / 2" (negative numerator after an operator)
     Given the expression "2 - -3 / 2"
@@ -183,16 +173,14 @@ Feature: Step by step negative numbers
     Then step 2 should be "{2 * 2} / {1 * 2} - {-3} / {2}"
     Then step 3 should be "{4} / {2} - {-3} / {2}"
     Then step 4 should be "{4 - (-3)} / {2}"
-    Then step 5 should be "{7} / {2}"
-    And step 5 should be the last step
+    Then last step should be "{7} / {2}"
 
   Scenario: Expression "5 * -{3} / {2}" (negative group numerator after an operator)
     Given the expression "5 * -{3} / {2}"
     When the expression is parsed
     Then step 0 should be "5 * {-3} / {2}"
     Then step 1 should be "{-3 * 5} / {2}"
-    Then step 2 should be "{-15} / {2}"
-    And step 2 should be the last step
+    Then last step should be "{-15} / {2}"
 
   Scenario: Expression "2 * -(2 + 3)" (minus in front of parenthesis after an operator)
     Given the expression "2 * -(2 + 3)"
@@ -201,8 +189,7 @@ Feature: Step by step negative numbers
     Then step 0 should be "2 * -(2 + 3)"
     Then step 1 should be "2 * -(5)"
     Then step 2 should be "2 * (-5)"
-    Then step 3 should be "-10"
-    And step 3 should be atomic
+    Then last step should be "-10"
 
   Scenario: Expression "1 - -(2 + 3)" (minus in front of parenthesis after an operator)
     Given the expression "1 - -(2 + 3)"
@@ -211,8 +198,7 @@ Feature: Step by step negative numbers
     Then step 0 should be "1 - -(2 + 3)"
     Then step 1 should be "1 - -(5)"
     Then step 2 should be "1 - (-5)"
-    Then step 3 should be "6"
-    And step 3 should be atomic
+    Then last step should be "6"
 
   Scenario: Expression "2 + -(3)" (minus in front of parenthesis after an operator)
     Given the expression "2 + -(3)"
@@ -220,8 +206,7 @@ Feature: Step by step negative numbers
     Then the parsed expression should be isometric
     Then step 0 should be "2 + -(3)"
     Then step 1 should be "2 + (-3)"
-    Then step 2 should be "-1"
-    And step 2 should be atomic
+    Then last step should be "-1"
 
   Scenario: Expression "2 * -(3 ^ 2)" (minus in front of a power in parenthesis)
     Given the expression "2 * -(3 ^ 2)"
@@ -230,5 +215,4 @@ Feature: Step by step negative numbers
     Then step 0 should be "2 * -(3 ^ {2})"
     Then step 1 should be "2 * -(9)"
     Then step 2 should be "2 * (-9)"
-    Then step 3 should be "-18"
-    And step 3 should be atomic
+    Then last step should be "-18"

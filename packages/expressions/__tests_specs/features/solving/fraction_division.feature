@@ -14,8 +14,7 @@ Feature: Division with fractions
     Then step 2 should be "{6} / {1} * {2} / {3}"
     Then step 3 should be "{6 * 2} / {1 * 3}"
     Then step 4 should be "{12} / {3}"
-    Then step 5 should be "4"
-    And step 5 should be atomic
+    Then last step should be "4"
 
   Scenario: Expression "6 : 3 / 2"
     Given the expression "6 : 3 / 2"
@@ -26,8 +25,7 @@ Feature: Division with fractions
     Then step 2 should be "{6} / {1} * {2} / {3}"
     Then step 3 should be "{6 * 2} / {1 * 3}"
     Then step 4 should be "{12} / {3}"
-    Then step 5 should be "4"
-    And step 5 should be atomic
+    Then last step should be "4"
 
   Scenario: Expression "1 : {2} / {3}" (the result is the inverse fraction)
     Given the expression "1 : {2} / {3}"
@@ -37,8 +35,7 @@ Feature: Division with fractions
     Then step 1 should be "{1} / {1} : {2} / {3}"
     Then step 2 should be "{1} / {1} * {3} / {2}"
     Then step 3 should be "{1 * 3} / {1 * 2}"
-    Then step 4 should be "{3} / {2}"
-    And step 4 should be the last step
+    Then last step should be "{3} / {2}"
 
   Scenario: Expression "6 : {4} / {2}" (the fraction reduces to a whole number first)
     Given the expression "6 : {4} / {2}"
@@ -46,8 +43,7 @@ Feature: Division with fractions
     Then the parsed expression should be isometric
     Then step 0 should be "6 : {4} / {2}"
     Then step 1 should be "6 : 2"
-    Then step 2 should be "3"
-    And step 2 should be atomic
+    Then last step should be "3"
 
   Scenario: Expression "6 : 4 / 2" (the fraction reduces to a whole number first)
     Given the expression "6 : 4 / 2"
@@ -55,8 +51,7 @@ Feature: Division with fractions
     Then the parsed expression should be isometric
     Then step 0 should be "6 : {4} / {2}"
     Then step 1 should be "6 : 2"
-    Then step 2 should be "3"
-    And step 2 should be atomic
+    Then last step should be "3"
 
   Scenario: Expression "6 : {6} / {4}" (the fraction is reduced first)
     Given the expression "6 : {6} / {4}"
@@ -69,8 +64,7 @@ Feature: Division with fractions
     Then step 4 should be "{6} / {1} * {2} / {3}"
     Then step 5 should be "{6 * 2} / {1 * 3}"
     Then step 6 should be "{12} / {3}"
-    Then step 7 should be "4"
-    And step 7 should be atomic
+    Then last step should be "4"
 
 
   # A fraction divided by a constant or a fraction
@@ -81,8 +75,7 @@ Feature: Division with fractions
     Then the parsed expression should be isometric
     Then step 0 should be "{18} / {2} : 3"
     Then step 1 should be "9 : 3"
-    Then step 2 should be "3"
-    And step 2 should be atomic
+    Then last step should be "3"
 
   Scenario: Expression "{18} / {2} : 4" (reduces first, the uneven division gives a fraction)
     Given the expression "{18} / {2} : 4"
@@ -90,8 +83,7 @@ Feature: Division with fractions
     Then the parsed expression should be isometric
     Then step 0 should be "{18} / {2} : 4"
     Then step 1 should be "9 : 4"
-    Then step 2 should be "{9} / {4}"
-    And step 2 should be the last step
+    Then last step should be "{9} / {4}"
 
   Scenario: Expression "{6} / {4} : 3" (the fraction is reduced before the inversion)
     Given the expression "{6} / {4} : 3"
@@ -104,8 +96,7 @@ Feature: Division with fractions
     Then step 4 should be "{3 * 1} / {2 * 3}"
     Then step 5 should be "{3} / {6}"
     Then step 6 should be "{3 : 3} / {6 : 3}"
-    Then step 7 should be "{1} / {2}"
-    And step 7 should be the last step
+    Then last step should be "{1} / {2}"
 
   Scenario: Expression "{3} / {2} : 6"
     Given the expression "{3} / {2} : 6"
@@ -116,8 +107,7 @@ Feature: Division with fractions
     Then step 2 should be "{3 * 1} / {2 * 6}"
     Then step 3 should be "{3} / {12}"
     Then step 4 should be "{3 : 3} / {12 : 3}"
-    Then step 5 should be "{1} / {4}"
-    And step 5 should be the last step
+    Then last step should be "{1} / {4}"
 
   Scenario: Expression "{5} / {2} : {3} / {8}"
     Given the expression "{5} / {2} : {3} / {8}"
@@ -128,5 +118,4 @@ Feature: Division with fractions
     Then step 2 should be "{5 * 8} / {2 * 3}"
     Then step 3 should be "{40} / {6}"
     Then step 4 should be "{40 : 2} / {6 : 2}"
-    Then step 5 should be "{20} / {3}"
-    And step 5 should be the last step
+    Then last step should be "{20} / {3}"
