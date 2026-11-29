@@ -27,6 +27,35 @@ Feature: Division with fractions
     Then step 4 should be "{12} / {3}"
     Then last step should be "4"
 
+  Scenario: Expression "(2 + 4) : {3} / {2}" (the dividend is solved first)
+    Given the expression "(2 + 4) : {3} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "(2 + 4) : {3} / {2}"
+    Then step 1 should be "6 : {3} / {2}"
+    Then step 2 should be "{6} / {1} : {3} / {2}"
+    Then step 3 should be "{6} / {1} * {2} / {3}"
+    Then step 4 should be "{6 * 2} / {1 * 3}"
+    Then step 5 should be "{12} / {3}"
+    Then last step should be "4"
+
+  Scenario: Expression "2 ^ 2 : {3} / {2}" (the dividend is a power)
+    Given the expression "2 ^ 2 : {3} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 ^ {2} : {3} / {2}"
+    Then step 1 should be "4 : {3} / {2}"
+    Then step 2 should be "{4} / {1} : {3} / {2}"
+    Then step 3 should be "{4} / {1} * {2} / {3}"
+    Then step 4 should be "{4 * 2} / {1 * 3}"
+    Then last step should be "{8} / {3}"
+
+  Scenario: Expression "x : {3} / {2}" (the dividend can't be solved)
+    Given the expression "x : {3} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then solving should stop at "x : {3} / {2}"
+
   Scenario: Expression "1 : {2} / {3}" (the result is the inverse fraction)
     Given the expression "1 : {2} / {3}"
     When the expression is parsed

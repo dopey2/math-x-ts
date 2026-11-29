@@ -37,6 +37,11 @@ export default class Divide extends BaseOperation {
             return new Divide(this.left.toFraction(), this.right);
         }
 
+        // Any other dividend is solved first: (2 + 4) : {3} / {2} becomes 6 : {3} / {2}
+        if(this.right instanceof Fraction && !(this.left instanceof Fraction)) {
+            return new Divide(this.left.next(), this.right);
+        }
+
         return super.next();
     }
 
