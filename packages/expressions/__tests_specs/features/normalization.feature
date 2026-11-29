@@ -96,3 +96,21 @@ Feature: Normalization
   Scenario: Expression "2 - -{3 + 1} / {2}" (negative group holding an expression is not supported)
     Given the expression "2 - -{3 + 1} / {2}"
     Then parsing should fail with "Parse error"
+
+  Scenario: Expression "2+3*4" (no spaces)
+    Given the expression "2+3*4"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then the string output should be "2 + 3 * 4"
+
+  Scenario: Expression "{2}" (a group around a number creates no node)
+    Given the expression "{2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then the string output should be "2"
+
+  Scenario: Expression "2 * {3}" (a group around an operand creates no node)
+    Given the expression "2 * {3}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then the string output should be "2 * 3"
