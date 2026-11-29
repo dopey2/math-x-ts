@@ -66,9 +66,13 @@ export default class Divide extends BaseOperation {
      * @returns {MathNode} A constant, or a fraction when the division isn't even.
      */
     private divideConstants(left: Constant, right: Constant): MathNode {
+        // A division by zero is undefined: it stays as it is, so solving stops here
+        if(right.value === 0) {
+            return new Divide(left, right);
+        }
+
         const IS_UNEVEN = Number.isInteger(left.value)
             && Number.isInteger(right.value)
-            && right.value !== 0
             && left.value % right.value !== 0;
 
         if(!IS_UNEVEN) {

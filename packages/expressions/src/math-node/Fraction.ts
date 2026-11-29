@@ -78,6 +78,12 @@ export default class Fraction extends MathNode implements ToFraction {
     private solveForConstant(n: Constant, d: Constant) {
         const NUMERATOR = n.value;
         const DENOMINATOR = d.value;
+
+        // A division by zero is undefined: the fraction stays as it is, so solving stops here
+        if (DENOMINATOR === 0) {
+            return new Fraction(n, d);
+        }
+
         const QUOTIENT = NUMERATOR / DENOMINATOR;
 
         if (QUOTIENT === Math.floor(QUOTIENT)) {
@@ -323,6 +329,11 @@ export default class Fraction extends MathNode implements ToFraction {
         }
 
         if(argument instanceof Constant) {
+            // A division by zero is undefined: nothing to invert, so solving stops here
+            if(argument.value === 0) {
+                return new Divide(this, argument);
+            }
+
             // Simplify first: {18} / {2} : 3 becomes 9 : 3 rather than {18} / {2} * {1} / {3}
             if(this.n instanceof Constant && this.d instanceof Constant && !this.isAtomic) {
                 return new Divide(this.solveForConstant(this.n, this.d), argument);
@@ -339,10 +350,11 @@ export default class Fraction extends MathNode implements ToFraction {
 
 
     /**
-     * @returns {number | null} The numerator divided by the denominator, null when they aren't constants.
+     * @returns {number | null} The numerator divided by the denominator,
+     * null when they aren't constants or the denominator is zero.
      */
     public numericValue(): number | null {
-        if (this.n instanceof Constant && this.d instanceof Constant) {
+        if (this.n instanceof Constant && this.d instanceof Constant && this.d.value !== 0) {
             return this.n.value / this.d.value;
         }
 

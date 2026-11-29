@@ -80,3 +80,22 @@ Then('last step should be {string}', (world: ExpressionWorld, result: string) =>
     assert.strictEqual(solve(world.expression).toString(), result);
     assert.ok(Object.is(evaluate(world.expression), lastStep.numericValue() ?? NaN));
 });
+
+/**
+ * Solving can't go further (eg: a division by zero): it stops right after the last numbered step checked,
+ * the last step isn't atomic and evaluate() gives NaN.
+ */
+Then('solving should stop at {string}', (world: ExpressionWorld, result: string) => {
+    const LAST_INDEX = world.steps.length - 1;
+    const EXPECTED_INDEX = (world.lastCheckedStep ?? -1) + 1;
+    const lastStep = world.steps[LAST_INDEX];
+
+    assert.strictEqual(
+        LAST_INDEX,
+        EXPECTED_INDEX,
+        `Expected solving to stop at step ${EXPECTED_INDEX}, but it stopped at step ${LAST_INDEX}: "${lastStep}"`
+    );
+    assert.strictEqual(lastStep.toString(), result);
+    assert.strictEqual(lastStep.isAtomic, false);
+    assert.ok(Number.isNaN(evaluate(world.expression)));
+});
