@@ -1,0 +1,79 @@
+Feature: Division with fractions
+  Dividing by a fraction multiplies by its inverse: k : n/d = k/1 * d/n.
+  The divisor is the one that gets inverted, wherever the fraction is.
+
+
+  # A constant divided by a fraction
+
+  Scenario: Expression "6 : {3} / {2}"
+    Given the expression "6 : {3} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "6 : {3} / {2}"
+    Then step 1 should be "{6} / {1} : {3} / {2}"
+    Then step 2 should be "{6} / {1} * {2} / {3}"
+    Then step 3 should be "{6 * 2} / {1 * 3}"
+    Then step 4 should be "{12} / {3}"
+    Then step 5 should be "4"
+    And step 5 should be atomic
+
+  Scenario: Expression "1 : {2} / {3}" (the result is the inverse fraction)
+    Given the expression "1 : {2} / {3}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "1 : {2} / {3}"
+    Then step 1 should be "{1} / {1} : {2} / {3}"
+    Then step 2 should be "{1} / {1} * {3} / {2}"
+    Then step 3 should be "{1 * 3} / {1 * 2}"
+    Then step 4 should be "{3} / {2}"
+    And step 4 should be the last step
+
+  Scenario: Expression "6 : {4} / {2}" (the fraction reduces to a whole number first)
+    Given the expression "6 : {4} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "6 : {4} / {2}"
+    Then step 1 should be "6 : 2"
+    Then step 2 should be "3"
+    And step 2 should be atomic
+
+  Scenario: Expression "6 : {6} / {4}" (the fraction is reduced first)
+    Given the expression "6 : {6} / {4}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "6 : {6} / {4}"
+    Then step 1 should be "6 : {6 : 2} / {4 : 2}"
+    Then step 2 should be "6 : {3} / {2}"
+    Then step 3 should be "{6} / {1} : {3} / {2}"
+    Then step 4 should be "{6} / {1} * {2} / {3}"
+    Then step 5 should be "{6 * 2} / {1 * 3}"
+    Then step 6 should be "{12} / {3}"
+    Then step 7 should be "4"
+    And step 7 should be atomic
+
+
+  # A fraction divided by a constant or a fraction
+
+  Scenario: Expression "{3} / {2} : 6"
+    Given the expression "{3} / {2} : 6"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{3} / {2} : 6"
+    Then step 1 should be "{3} / {2} * {1} / {6}"
+    Then step 2 should be "{3 * 1} / {2 * 6}"
+    Then step 3 should be "{3} / {12}"
+    Then step 4 should be "{3 : 3} / {12 : 3}"
+    Then step 5 should be "{1} / {4}"
+    And step 5 should be the last step
+
+  Scenario: Expression "{5} / {2} : {3} / {8}"
+    Given the expression "{5} / {2} : {3} / {8}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{5} / {2} : {3} / {8}"
+    Then step 1 should be "{5} / {2} * {8} / {3}"
+    Then step 2 should be "{5 * 8} / {2 * 3}"
+    Then step 3 should be "{40} / {6}"
+    Then step 4 should be "{40 : 2} / {6 : 2}"
+    Then step 5 should be "{20} / {3}"
+    And step 5 should be the last step

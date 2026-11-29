@@ -1,5 +1,6 @@
 import MathNode, { MathNodeType } from "./MathNode";
 import Constant from "./Constant";
+import Fraction from "./Fraction";
 import BaseOperation from "./BaseOperation";
 
 /**
@@ -15,6 +16,24 @@ export default class Divide extends BaseOperation {
         super(left, right, MathNodeType.Divide, ":");
         this.left = left;
         this.right = right;
+    }
+
+    /**
+     * A constant divided by a fraction is handled here, since the fraction's own divide()
+     * treats the fraction as the dividend: 6 : {3} / {2} becomes {6} / {1} : {3} / {2}.
+     *
+     * @inheritDoc
+     */
+    next(): MathNode {
+        if(this.left instanceof Constant && this.right instanceof Fraction) {
+            if(!this.right.isAtomic) {
+                return new Divide(this.left, this.right.next());
+            }
+
+            return new Divide(this.left.toFraction(), this.right);
+        }
+
+        return super.next();
     }
 
     /**
