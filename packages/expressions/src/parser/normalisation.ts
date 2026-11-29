@@ -34,6 +34,17 @@ export const normalizeNegativeNumbers = (arr: string[]) => {
                 (isOperator(lastSymbol))
                 && !(nextSymbol && (nextSymbol === "("))
             ) {
+                // "-{3}" is the same number as "-3"
+                if(nextSymbol === "{" && isNumber(symbols[i + 2]) && symbols[i + 3] === "}") {
+                    symbols = [...symbols.slice(0, i + 1), symbols[i + 2], ...symbols.slice(i + 4)];
+                }
+
+                // A negative fraction numerator keeps its sign inside: "2 - -3 / 2" becomes "2 - {-3} / {2}"
+                if(isNumber(symbols[i + 1]) && symbols[i + 2] === "/" && lastSymbol !== "^" && lastSymbol !== "/") {
+                    symbols = [...symbols.slice(0, i), `-${symbols[i + 1]}`, ...symbols.slice(i + 2)];
+                    continue;
+                }
+
                 const left = symbols.slice(0, i);
 
                 const NEXT_NUMBER_INDEX = findNextNumberIndex(symbols, i);

@@ -62,3 +62,37 @@ Feature: Normalization
     Then the parsed expression should be isometric
     Then the string output should be "2 ^ {3} * 4"
 
+
+  Scenario: Expression "2 - -3 / 2" (negative numerator after an operator)
+    Given the expression "2 - -3 / 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then the string output should be "2 - {-3} / {2}"
+
+  Scenario: Expression "2 * -3 / 2" (negative numerator after an operator)
+    Given the expression "2 * -3 / 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then the string output should be "2 * {-3} / {2}"
+
+  Scenario: Expression "2 - -{3} / {2}" (negative group numerator after an operator)
+    Given the expression "2 - -{3} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then the string output should be "2 - {-3} / {2}"
+
+  Scenario: Expression "5 * -{3} / {2}" (negative group numerator after an operator)
+    Given the expression "5 * -{3} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then the string output should be "5 * {-3} / {2}"
+
+  Scenario: Expression "2 - {-3} / {2}" (sign already in the numerator)
+    Given the expression "2 - {-3} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then the string output should be "2 - {-3} / {2}"
+
+  Scenario: Expression "2 - -{3 + 1} / {2}" (negative group holding an expression is not supported)
+    Given the expression "2 - -{3 + 1} / {2}"
+    Then parsing should fail with "Parse error"

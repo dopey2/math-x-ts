@@ -174,3 +174,22 @@ Feature: Step by step negative numbers
     Then step 0 should be "-{4} / {2}"
     Then step 1 should be "-2"
     And step 1 should be atomic
+
+  Scenario: Expression "2 - -3 / 2" (negative numerator after an operator)
+    Given the expression "2 - -3 / 2"
+    When the expression is parsed
+    Then step 0 should be "2 - {-3} / {2}"
+    Then step 1 should be "{2} / {1} - {-3} / {2}"
+    Then step 2 should be "{2 * 2} / {1 * 2} - {-3} / {2}"
+    Then step 3 should be "{4} / {2} - {-3} / {2}"
+    Then step 4 should be "{4 - (-3)} / {2}"
+    Then step 5 should be "{7} / {2}"
+    And step 5 should be the last step
+
+  Scenario: Expression "5 * -{3} / {2}" (negative group numerator after an operator)
+    Given the expression "5 * -{3} / {2}"
+    When the expression is parsed
+    Then step 0 should be "5 * {-3} / {2}"
+    Then step 1 should be "{-3 * 5} / {2}"
+    Then step 2 should be "{-15} / {2}"
+    And step 2 should be the last step
