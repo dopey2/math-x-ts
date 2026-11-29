@@ -17,6 +17,20 @@ export default class Add extends BaseOperation {
     }
 
     /**
+     * Adding a negative number is subtracting it: 2 + (-9) becomes 2 - 9.
+     * Also when the -9 wasn't wrapped in parenthesis by the parser, eg: it comes from an earlier step.
+     *
+     * @inheritDoc
+     */
+    next(): MathNode {
+        if(this.left instanceof Constant && this.right instanceof Constant && this.right.value < 0) {
+            return new Subtract(this.left, new Constant(-this.right.value));
+        }
+
+        return super.next();
+    }
+
+    /**
      * @inheritDoc
      */
     concreteNext(): MathNode {

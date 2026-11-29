@@ -41,15 +41,15 @@ describe("Adding constant", () => {
         expect(solved.toString()).toBe("5");
     });
 
-    it("3 - 2", () => {
+    it("3 + (-2) becomes 3 - 2", () => {
         const expression = new Add(new Constant(3), new Constant(-2));
         const solved = expression.next();
 
         expect(expression.type).toBe(MathNodeType.Add);
         expect(solved).toBeDefined();
-        expect(solved.type).toBe(MathNodeType.Constant);
-        expect(solved.value).toBe(1);
-        expect(solved.toString()).toBe("1");
+        expect(solved.type).toBe(MathNodeType.Subtract);
+        expect(solved.toString()).toBe("3 - 2");
+        expect(solved.next().toString()).toBe("1");
     });
 
     it("1 + 2 isEqual 1 + 2 should be true", () => {

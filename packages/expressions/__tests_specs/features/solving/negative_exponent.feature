@@ -30,6 +30,7 @@ Feature: Minus in front of a power
     Then step 0 should be "1 - -(3 ^ {2})"
     Then step 1 should be "1 - -(9)"
     Then step 2 should be "1 - (-9)"
+    Then step 3 should be "1 + 9"
     Then last step should be "10"
 
   Scenario: Expression "-3 ^ {1 + 1}" (exponent is a group)

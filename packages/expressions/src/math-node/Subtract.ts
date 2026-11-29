@@ -17,6 +17,20 @@ export default class Subtract extends BaseOperation {
     }
 
     /**
+     * Subtracting a negative number is adding it: 8 - (-3) becomes 8 + 3.
+     * Also when the -3 wasn't wrapped in parenthesis by the parser, eg: it comes from an earlier step.
+     *
+     * @inheritDoc
+     */
+    next(): MathNode {
+        if(this.left instanceof Constant && this.right instanceof Constant && this.right.value < 0) {
+            return new Add(this.left, new Constant(-this.right.value));
+        }
+
+        return super.next();
+    }
+
+    /**
      * @inheritDoc
      */
     concreteNext(): MathNode {
