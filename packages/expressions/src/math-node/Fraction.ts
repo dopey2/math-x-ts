@@ -188,11 +188,8 @@ export default class Fraction extends MathNode implements ToFraction {
         }
 
         if(argument instanceof Constant) {
-            if(this.n instanceof Constant && this.d instanceof Constant) {
-                const next = this.solveForConstant(this.n, this.d);
-                if(next instanceof Constant) {
-                    return new Add(next, argument);
-                }
+            if(this.n instanceof Constant && this.d instanceof Constant && !this.isAtomic) {
+                return new Add(this.solveForConstant(this.n, this.d), argument);
             }
 
             return new Add(this, argument.toFraction());
@@ -233,12 +230,10 @@ export default class Fraction extends MathNode implements ToFraction {
 
 
         if(argument instanceof Constant) {
-            if(this.n instanceof Constant && this.d instanceof Constant) {
-                const next = this.solveForConstant(this.n, this.d);
-                if(next instanceof Constant) {
-                    return new Subtract(next, argument);
-                }
+            if(this.n instanceof Constant && this.d instanceof Constant && !this.isAtomic) {
+                return new Subtract(this.solveForConstant(this.n, this.d), argument);
             }
+
             return new Subtract(this, argument.toFraction());
         } else {
 

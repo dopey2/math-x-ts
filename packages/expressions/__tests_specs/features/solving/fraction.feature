@@ -227,3 +227,45 @@ Feature: Step by step fractions
     When the expression is parsed
     Then the parsed expression should be isometric
     Then step 0 should be "{2} / {3}"
+
+  Scenario: Expression "8 - {6 / 4}" (reduce the fraction before the common denominator)
+    Given the expression "8 - {6 / 4}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "8 - {6} / {4}"
+    Then step 1 should be "8 - {6 : 2} / {4 : 2}"
+    Then step 2 should be "8 - {3} / {2}"
+    Then step 3 should be "{8} / {1} - {3} / {2}"
+    Then step 4 should be "{8 * 2} / {1 * 2} - {3} / {2}"
+    Then step 5 should be "{16} / {2} - {3} / {2}"
+    Then step 6 should be "{16 - 3} / {2}"
+    Then step 7 should be "{13} / {2}"
+    And step 7 should be the last step
+
+  Scenario: Expression "8 + {6 / 4}" (reduce the fraction before the common denominator)
+    Given the expression "8 + {6 / 4}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "8 + {6} / {4}"
+    Then step 1 should be "8 + {6 : 2} / {4 : 2}"
+    Then step 2 should be "8 + {3} / {2}"
+    Then step 3 should be "{8} / {1} + {3} / {2}"
+    Then step 4 should be "{8 * 2} / {1 * 2} + {3} / {2}"
+    Then step 5 should be "{16} / {2} + {3} / {2}"
+    Then step 6 should be "{16 + 3} / {2}"
+    Then step 7 should be "{19} / {2}"
+    And step 7 should be the last step
+
+  Scenario: Expression "6 / 4 - 1" (reduce the fraction before the common denominator)
+    Given the expression "6 / 4 - 1"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{6} / {4} - 1"
+    Then step 1 should be "{6 : 2} / {4 : 2} - 1"
+    Then step 2 should be "{3} / {2} - 1"
+    Then step 3 should be "{3} / {2} - {1} / {1}"
+    Then step 4 should be "{3} / {2} - {1 * 2} / {1 * 2}"
+    Then step 5 should be "{3} / {2} - {2} / {2}"
+    Then step 6 should be "{3 - 2} / {2}"
+    Then step 7 should be "{1} / {2}"
+    And step 7 should be the last step
