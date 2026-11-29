@@ -266,3 +266,114 @@ Feature: Step by step fractions
     Then step 5 should be "{3} / {2} - {2} / {2}"
     Then step 6 should be "{3 - 2} / {2}"
     Then last step should be "{1} / {2}"
+
+  Scenario: Expression "{5} / {1}" (denominator one)
+    Given the expression "{5} / {1}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{5} / {1}"
+    Then last step should be "5"
+
+  Scenario: Expression "{4} / {4}" (the fraction is one)
+    Given the expression "{4} / {4}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{4} / {4}"
+    Then last step should be "1"
+
+  Scenario: Expression "{2 - 5} / {6}" (the numerator becomes negative)
+    Given the expression "{2 - 5} / {6}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{2 - 5} / {6}"
+    Then step 1 should be "{-3} / {6}"
+    Then step 2 should be "{-3 : 3} / {6 : 3}"
+    Then last step should be "{-1} / {2}"
+
+  Scenario: Expression "{3} / {2 - 4}" (the denominator becomes negative)
+    Given the expression "{3} / {2 - 4}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{3} / {2 - 4}"
+    Then step 1 should be "{3} / {-2}"
+    Then last step should be "{-3} / {2}"
+
+  Scenario: Expression "{6} / {2 ^ 2}" (power in the denominator)
+    Given the expression "{6} / {2 ^ 2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{6} / {2 ^ {2}}"
+    Then step 1 should be "{6} / {4}"
+    Then step 2 should be "{6 : 2} / {4 : 2}"
+    Then last step should be "{3} / {2}"
+
+  Scenario: Expression "{3} / {4} - {3} / {4}" (the difference is zero)
+    Given the expression "{3} / {4} - {3} / {4}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{3} / {4} - {3} / {4}"
+    Then step 1 should be "{3 - 3} / {4}"
+    Then step 2 should be "{0} / {4}"
+    Then last step should be "0"
+
+  Scenario: Expression "1 - {5} / {2}" (number minus a bigger fraction)
+    Given the expression "1 - {5} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "1 - {5} / {2}"
+    Then step 1 should be "{1} / {1} - {5} / {2}"
+    Then step 2 should be "{1 * 2} / {1 * 2} - {5} / {2}"
+    Then step 3 should be "{2} / {2} - {5} / {2}"
+    Then step 4 should be "{2 - 5} / {2}"
+    Then last step should be "{-3} / {2}"
+
+  Scenario: Expression "{1} / {2} + {-1} / {3}" (adding a negative fraction)
+    Given the expression "{1} / {2} + {-1} / {3}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{1} / {2} + {-1} / {3}"
+    Then step 1 should be "{1 * 3} / {2 * 3} + {-1 * 2} / {3 * 2}"
+    Then step 2 should be "{3} / {6} + {-2} / {6}"
+    Then step 3 should be "{3 + (-2)} / {6}"
+    Then step 4 should be "{3 - 2} / {6}"
+    Then last step should be "{1} / {6}"
+
+  Scenario: Expression "{1} / {2} + {1} / {3} + {1} / {6}" (three fractions, left to right)
+    Given the expression "{1} / {2} + {1} / {3} + {1} / {6}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{1} / {2} + {1} / {3} + {1} / {6}"
+    Then step 1 should be "{1 * 3} / {2 * 3} + {1 * 2} / {3 * 2} + {1} / {6}"
+    Then step 2 should be "{3} / {6} + {2} / {6} + {1} / {6}"
+    Then step 3 should be "{3 + 2} / {6} + {1} / {6}"
+    Then step 4 should be "{5} / {6} + {1} / {6}"
+    Then step 5 should be "{5 + 1} / {6}"
+    Then step 6 should be "{6} / {6}"
+    Then last step should be "1"
+
+  Scenario: Expression "{2} / {3} * {3} / {4}" (product of fractions, then reduced)
+    Given the expression "{2} / {3} * {3} / {4}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{2} / {3} * {3} / {4}"
+    Then step 1 should be "{2 * 3} / {3 * 4}"
+    Then step 2 should be "{6} / {12}"
+    Then step 3 should be "{6 : 6} / {12 : 6}"
+    Then last step should be "{1} / {2}"
+
+  Scenario: Expression "{3} / {2} * {4} / {3}" (product of fractions gives a whole number)
+    Given the expression "{3} / {2} * {4} / {3}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{3} / {2} * {4} / {3}"
+    Then step 1 should be "{3 * 4} / {2 * 3}"
+    Then step 2 should be "{12} / {6}"
+    Then last step should be "2"
+
+  Scenario: Expression "{1} / {2} * {-3} / {4}" (product with a negative fraction)
+    Given the expression "{1} / {2} * {-3} / {4}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{1} / {2} * {-3} / {4}"
+    Then step 1 should be "{1 * (-3)} / {2 * 4}"
+    Then last step should be "{-3} / {8}"
