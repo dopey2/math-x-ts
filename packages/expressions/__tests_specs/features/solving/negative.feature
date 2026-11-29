@@ -219,3 +219,17 @@ Feature: Step by step negative numbers
     Then step 1 should be "2 * -(9)"
     Then step 2 should be "2 * (-9)"
     Then last step should be "-18"
+
+  Scenario: Expression "{1} / {-16}" (the sign moves from the denominator to the numerator)
+    Given the expression "{1} / {-16}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{1} / {-16}"
+    Then last step should be "{-1} / {16}"
+
+  Scenario: Expression "{-3} / {-2}" (a negative divided by a negative has no sign)
+    Given the expression "{-3} / {-2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{-3} / {-2}"
+    Then last step should be "{3} / {2}"

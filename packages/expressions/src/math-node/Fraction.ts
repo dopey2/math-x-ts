@@ -53,7 +53,8 @@ export default class Fraction extends MathNode implements ToFraction {
             const NUMERATOR = this.n.value;
             const DENOMINATOR = this.d.value;
             const MODULO = NUMERATOR % DENOMINATOR;
-            this.isAtomic = MODULO !== 0 && gcd(NUMERATOR, DENOMINATOR) === 1;
+            // A negative denominator still needs a step that moves the sign to the numerator
+            this.isAtomic = MODULO !== 0 && gcd(NUMERATOR, DENOMINATOR) === 1 && DENOMINATOR > 0;
         }
     }
 
@@ -81,6 +82,11 @@ export default class Fraction extends MathNode implements ToFraction {
 
         if (QUOTIENT === Math.floor(QUOTIENT)) {
             return new Constant(QUOTIENT);
+        }
+
+        // The sign goes in the numerator: {1} / {-16} becomes {-1} / {16}, and {-3} / {-2} becomes {3} / {2}
+        if (DENOMINATOR < 0) {
+            return new Fraction(new Constant(-NUMERATOR), new Constant(-DENOMINATOR));
         }
 
         const GCD = gcd(NUMERATOR, DENOMINATOR);
