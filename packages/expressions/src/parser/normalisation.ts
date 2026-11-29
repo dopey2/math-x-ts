@@ -15,17 +15,19 @@ const findNextNumberIndex = (symbols: string[], startIndex = 0) => {
 
 /**
  * @param {string[]} symbols An array of symbols.
- * @param {number} openIndex The index of an opening "(".
- * @returns {number} The index of its closing ")", or -1 when it isn't closed.
+ * @param {number} openIndex The index of an opening "(" or "{".
+ * @returns {number} The index of its closing ")" or "}", or -1 when it isn't closed.
  */
 const findClosingParenthesisIndex = (symbols: string[], openIndex: number) => {
+    const openSymbol = symbols[openIndex];
+    const closeSymbol = openSymbol === "{" ? "}" : ")";
     let depth = 0;
 
     for(let i = openIndex; i < symbols.length; i++) {
-        if(symbols[i] === "(") {
+        if(symbols[i] === openSymbol) {
             depth++;
         }
-        if(symbols[i] === ")") {
+        if(symbols[i] === closeSymbol) {
             depth--;
             if(depth === 0) {
                 return i;
@@ -36,18 +38,56 @@ const findClosingParenthesisIndex = (symbols: string[], openIndex: number) => {
     return -1;
 };
 
+/**
+ * An exponent binds tighter than a minus sign: "-3 ^ 2" becomes "-(3 ^ 2)".
+ * Only for a sign (at the start, after an operator or an opening bracket), "2 - 3 ^ 2" is a subtraction.
+ *
+ * @param {string[]} symbols An array of symbols.
+ * @param {number} minusIndex The index of a "-".
+ * @returns {string[]} The symbols with the power in parenthesis, or unchanged.
+ */
+const wrapNegativePower = (symbols: string[], minusIndex: number) => {
+    const lastSymbol = symbols[minusIndex - 1];
+    const IS_SIGN = lastSymbol === undefined || isOperator(lastSymbol) || lastSymbol === "(" || lastSymbol === "{";
+
+    if(!IS_SIGN || !isNumber(symbols[minusIndex + 1]) || symbols[minusIndex + 2] !== "^") {
+        return symbols;
+    }
+
+    const EXPONENT_INDEX = minusIndex + 3;
+    const EXPONENT_END = isNumber(symbols[EXPONENT_INDEX])
+        ? EXPONENT_INDEX
+        : findClosingParenthesisIndex(symbols, EXPONENT_INDEX);
+
+    if(EXPONENT_END === -1 || EXPONENT_END >= symbols.length) {
+        return symbols;
+    }
+
+    return [
+        ...symbols.slice(0, minusIndex + 1),
+        "(",
+        ...symbols.slice(minusIndex + 1, EXPONENT_END + 1),
+        ")",
+        ...symbols.slice(EXPONENT_END + 1)
+    ];
+};
 
 /**
  * Surround with bracket negative numbers
  * If at the beginning of the expression ex: "-2 +3" becomes "{-2} + 3"
  * If after operator ex:  "2 * -3" becomes "2 * {-3}"
  * In front of parenthesis after an operator ex: "2 * -(2 + 3)" becomes "2 * {-(2 + 3)}"
+ * In front of a power ex: "2 * -3 ^ 2" becomes "2 * {-(3 ^ 2)}"
  * @param {string[]} arr An array of symbols
  */
 export const normalizeNegativeNumbers = (arr: string[]) => {
     let symbols = [...arr];
 
     for(let i = 0; i < symbols.length; i++) {
+        if(symbols[i] === "-") {
+            symbols = wrapNegativePower(symbols, i);
+        }
+
         const symbol = symbols[i];
         const lastSymbol = symbols[i - 1];
         const nextSymbol = symbols[i + 1];
