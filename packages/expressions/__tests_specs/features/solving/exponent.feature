@@ -119,3 +119,65 @@
     Then step 0 should be "{-2} ^ {-1}"
     Then step 0 in tex should be "(-2)^{-1}"
     Then last step should be "-0.5"
+
+  Scenario: Expression "2 * 3 ^ 2 + 1" (power, product, sum)
+    Given the expression "2 * 3 ^ 2 + 1"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 * 3 ^ {2} + 1"
+    Then step 1 should be "2 * 9 + 1"
+    Then step 2 should be "18 + 1"
+    Then last step should be "19"
+
+  Scenario: Expression "2 ^ 3 + 3 ^ 2" (two independent powers share a step)
+    Given the expression "2 ^ 3 + 3 ^ 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 ^ {3} + 3 ^ {2}"
+    Then step 1 should be "8 + 9"
+    Then last step should be "17"
+
+  Scenario: Expression "2 ^ 1" (power of one)
+    Given the expression "2 ^ 1"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 ^ {1}"
+    Then last step should be "2"
+
+  Scenario: Expression "0 ^ 3" (zero base)
+    Given the expression "0 ^ 3"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "0 ^ {3}"
+    Then last step should be "0"
+
+  Scenario: Expression "{-1} ^ 0" (negative base, zero exponent)
+    Given the expression "{-1} ^ 0"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{-1} ^ {0}"
+    Then last step should be "1"
+
+  Scenario: Expression "(2 ^ 2) ^ 3" (power of a power in parenthesis)
+    Given the expression "(2 ^ 2) ^ 3"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "(2 ^ {2}) ^ {3}"
+    Then step 1 should be "4 ^ {3}"
+    Then last step should be "64"
+
+  Scenario: Expression "2 ^ {2 ^ 2}" (power in the exponent)
+    Given the expression "2 ^ {2 ^ 2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 ^ {2 ^ {2}}"
+    Then step 1 should be "2 ^ {4}"
+    Then last step should be "16"
+
+  Scenario: Expression "2 ^ {-1 + 2}" (negative number inside the exponent)
+    Given the expression "2 ^ {-1 + 2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 ^ {-1 + 2}"
+    Then step 1 should be "2 ^ {1}"
+    Then last step should be "2"
