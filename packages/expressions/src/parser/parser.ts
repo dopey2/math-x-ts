@@ -139,6 +139,11 @@ const buildMathNode: (symbols: string[]) => MathNode = (symbols: string[]) => {
     const leftString = symbols.slice(0, OPERATOR_INDEX);
     const rightString = symbols.slice(OPERATOR_INDEX + 1, symbols.length);
 
+    // An operator needs an operand on both sides, except a leading "-" which is a negative sign (eg: -3)
+    if(!rightString.length || (!leftString.length && operator !== "-")) {
+        throw Error("Parse error");
+    }
+
     const left = parseParenthesisAndBracket(leftString);
     const right = parseParenthesisAndBracket(rightString);
 
