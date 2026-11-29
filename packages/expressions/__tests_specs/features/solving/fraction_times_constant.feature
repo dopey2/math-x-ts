@@ -105,3 +105,12 @@ Feature: Fraction multiplied by a constant
     Then step 6 should be "{18} / {4}"
     Then step 7 should be "{18 : 2} / {4 : 2}"
     Then last step should be "{9} / {2}"
+
+  Scenario: Expression "0 * {3} / {2}" (zero times a fraction)
+    Given the expression "0 * {3} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "0 * {3} / {2}"
+    Then step 1 should be "{3 * 0} / {2}"
+    Then step 2 should be "{0} / {2}"
+    Then last step should be "0"
