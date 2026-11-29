@@ -17,6 +17,18 @@ Feature: Division with fractions
     Then step 5 should be "4"
     And step 5 should be atomic
 
+  Scenario: Expression "6 : 3 / 2"
+    Given the expression "6 : 3 / 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "6 : {3} / {2}"
+    Then step 1 should be "{6} / {1} : {3} / {2}"
+    Then step 2 should be "{6} / {1} * {2} / {3}"
+    Then step 3 should be "{6 * 2} / {1 * 3}"
+    Then step 4 should be "{12} / {3}"
+    Then step 5 should be "4"
+    And step 5 should be atomic
+
   Scenario: Expression "1 : {2} / {3}" (the result is the inverse fraction)
     Given the expression "1 : {2} / {3}"
     When the expression is parsed
@@ -30,6 +42,15 @@ Feature: Division with fractions
 
   Scenario: Expression "6 : {4} / {2}" (the fraction reduces to a whole number first)
     Given the expression "6 : {4} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "6 : {4} / {2}"
+    Then step 1 should be "6 : 2"
+    Then step 2 should be "3"
+    And step 2 should be atomic
+
+  Scenario: Expression "6 : 4 / 2" (the fraction reduces to a whole number first)
+    Given the expression "6 : 4 / 2"
     When the expression is parsed
     Then the parsed expression should be isometric
     Then step 0 should be "6 : {4} / {2}"
