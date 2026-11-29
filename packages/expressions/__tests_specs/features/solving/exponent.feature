@@ -1,4 +1,4 @@
-Feature: Step by step exponent
+  Feature: Step by step exponent
   Check step by step solution for the following expressions
 
 
@@ -71,3 +71,31 @@ Feature: Step by step exponent
     Then step 1 should be "4 ^ {6}"
     Then step 2 should be "4096"
     Then step 2 should be atomic
+
+  Scenario: Expression "{-3} ^ 2" (negative base)
+    Given the expression "{-3} ^ 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{-3} ^ {2}"
+    Then step 0 in tex should be "(-3)^{2}"
+    Then step 1 should be "9"
+    And step 1 should be atomic
+
+  Scenario: Expression "(-3) ^ 2" (negative base in parenthesis)
+    Given the expression "(-3) ^ 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "(-3) ^ {2}"
+    Then step 0 in tex should be "(-3)^{2}"
+    Then step 1 should be "9"
+    And step 1 should be atomic
+
+  Scenario: Expression "{-2} ^ 3 + 1" (negative base inside an expression)
+    Given the expression "{-2} ^ 3 + 1"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{-2} ^ {3} + 1"
+    Then step 0 in tex should be "(-2)^{3} + 1"
+    Then step 1 should be "-8 + 1"
+    Then step 2 should be "-7"
+    And step 2 should be atomic

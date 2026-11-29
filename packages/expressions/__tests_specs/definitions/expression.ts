@@ -47,6 +47,11 @@ Then('step {int} should be {string}', (world: ExpressionWorld, step: number, res
     assert.strictEqual(world.steps[step].toString(), result);
 });
 
+Then('step {int} in tex should be {string}', (world: ExpressionWorld, step: number, result: string) => {
+    assert.ok(world.steps[step], `There is no step ${step}`);
+    assert.strictEqual(world.steps[step].toTex(), result);
+});
+
 Then('step {int} should be the last step', (world: ExpressionWorld, step: number) => {
     assert.strictEqual(world.steps[step].isAtomic, true);
     assert.strictEqual(world.steps[step + 1], undefined);

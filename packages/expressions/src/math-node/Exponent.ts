@@ -1,5 +1,6 @@
 import MathNode, { MathNodeType, ToStringParam } from "./MathNode";
 import Constant from "./Constant";
+import Parenthesis from "./Parenthesis";
 
 
 /**
@@ -28,8 +29,13 @@ export default class Exponent extends MathNode {
      * @inheritDoc
      */
     next() {
-        if (this.base instanceof Constant && this.exponent instanceof Constant) {
-            return new Constant(this.base.value ** this.exponent.value);
+        // A number in parenthesis, eg: (-3) ^ 2, is computed directly rather than unwrapped first
+        const base = this.base instanceof Parenthesis && this.base.content instanceof Constant
+            ? this.base.content
+            : this.base;
+
+        if (base instanceof Constant && this.exponent instanceof Constant) {
+            return new Constant(base.value ** this.exponent.value);
         } else if (!this.base.isAtomic || !this.exponent.isAtomic) {
             return new Exponent(this.base.next(), this.exponent.next());
         }
@@ -52,7 +58,10 @@ export default class Exponent extends MathNode {
      * @inheritDoc
      */
     toString(data?: ToStringParam) {
-        const base = this.base.toString({ isAfterOperator: data?.isAfterOperator });
+        // {-3} keeps the sign on the base when parsed back, -3 ^ {2} would mean -(3 ^ 2)
+        const base = this.isNegativeConstantBase()
+            ? `{${this.base.toString()}}`
+            : this.base.toString({ isAfterOperator: data?.isAfterOperator });
         const expo = this.exponent.toString();
         return `${base} ^ {${expo}}`;
     };
@@ -61,11 +70,19 @@ export default class Exponent extends MathNode {
      * @inheritDoc
      */
     toTex(data?: ToStringParam) {
-        const base = this.base.toTex({ isAfterOperator: data?.isAfterOperator });
+        const base = this.isNegativeConstantBase()
+            ? `(${this.base.toTex()})`
+            : this.base.toTex({ isAfterOperator: data?.isAfterOperator });
         const expo = this.exponent.toTex();
         return `${base}^{${expo}}`;
     };
 
+    /**
+     * @returns {boolean} True when the base is a negative number, eg: (-3) ^ 2.
+     */
+    private isNegativeConstantBase(): boolean {
+        return this.base instanceof Constant && this.base.value < 0;
+    }
 
     /**
      * @inheritDoc
