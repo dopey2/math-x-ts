@@ -233,3 +233,80 @@ Feature: Step by step negative numbers
     Then the parsed expression should be isometric
     Then step 0 should be "{-3} / {-2}"
     Then last step should be "{3} / {2}"
+
+  Scenario: Expression "-2 + 5" (negative first operand)
+    Given the expression "-2 + 5"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-2 + 5"
+    Then last step should be "3"
+
+  Scenario: Expression "-2 + -3" (adding a negative to a negative)
+    Given the expression "-2 + -3"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-2 + (-3)"
+    Then step 1 should be "-2 - 3"
+    Then last step should be "-5"
+
+  Scenario: Expression "-2 - -3" (subtracting a negative from a negative)
+    Given the expression "-2 - -3"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-2 - (-3)"
+    Then step 1 should be "-2 + 3"
+    Then last step should be "1"
+
+  Scenario: Expression "-5 * -2" (negative times negative)
+    Given the expression "-5 * -2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-5 * (-2)"
+    Then last step should be "10"
+
+  Scenario: Expression "-6 : -3" (negative divided by negative)
+    Given the expression "-6 : -3"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-6 : (-3)"
+    Then last step should be "2"
+
+  Scenario: Expression "-9 : 4" (uneven negative division)
+    Given the expression "-9 : 4"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-9 : 4"
+    Then last step should be "{-9} / {4}"
+
+  Scenario: Expression "-(2 - 5)" (minus in front of a negative parenthesis)
+    Given the expression "-(2 - 5)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-(2 - 5)"
+    Then step 1 should be "-(-3)"
+    Then last step should be "3"
+
+  Scenario: Expression "-(2 - 2)" (minus in front of zero gives zero)
+    Given the expression "-(2 - 2)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-(2 - 2)"
+    Then step 1 should be "-(0)"
+    Then last step should be "0"
+
+  Scenario: Expression "-(2 * 3)" (minus in front of a product)
+    Given the expression "-(2 * 3)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-(2 * 3)"
+    Then step 1 should be "-(6)"
+    Then last step should be "-6"
+
+  Scenario: Expression "{-6} / {-4}" (sign rule, then reduce)
+    Given the expression "{-6} / {-4}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{-6} / {-4}"
+    Then step 1 should be "{6} / {4}"
+    Then step 2 should be "{6 : 2} / {4 : 2}"
+    Then last step should be "{3} / {2}"
