@@ -148,3 +148,36 @@ Feature: Division with fractions
     Then step 3 should be "{40} / {6}"
     Then step 4 should be "{40 : 2} / {6 : 2}"
     Then last step should be "{20} / {3}"
+
+  Scenario: Expression "{3} / {4} : {3} / {8}" (division of fractions gives a whole number)
+    Given the expression "{3} / {4} : {3} / {8}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{3} / {4} : {3} / {8}"
+    Then step 1 should be "{3} / {4} * {8} / {3}"
+    Then step 2 should be "{3 * 8} / {4 * 3}"
+    Then step 3 should be "{24} / {12}"
+    Then last step should be "2"
+
+  Scenario: Expression "6 : {-3} / {2}" (dividing by a negative fraction)
+    Given the expression "6 : {-3} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "6 : {-3} / {2}"
+    Then step 1 should be "{6} / {1} : {-3} / {2}"
+    Then step 2 should be "{6} / {1} * {2} / {-3}"
+    Then step 3 should be "{6 * 2} / {1 * (-3)}"
+    Then step 4 should be "{12} / {-3}"
+    Then last step should be "-4"
+
+  Scenario: Expression "1 + 6 : {3} / {2}" (division by a fraction inside a sum)
+    Given the expression "1 + 6 : {3} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "1 + 6 : {3} / {2}"
+    Then step 1 should be "1 + {6} / {1} : {3} / {2}"
+    Then step 2 should be "1 + {6} / {1} * {2} / {3}"
+    Then step 3 should be "1 + {6 * 2} / {1 * 3}"
+    Then step 4 should be "1 + {12} / {3}"
+    Then step 5 should be "1 + 4"
+    Then last step should be "5"
