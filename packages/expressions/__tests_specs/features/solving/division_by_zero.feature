@@ -59,3 +59,17 @@ Feature: Division by zero
     Then the parsed expression should be isometric
     Then step 0 should be "{0} / {5}"
     Then last step should be "0"
+
+  Scenario: Expression "5 : (2 - 2)" (the parenthesis becomes zero)
+    Given the expression "5 : (2 - 2)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "5 : (2 - 2)"
+    Then solving should stop at "5 : 0"
+
+  Scenario: Expression "2 * 3 + 1 : 0" (the rest is solved, then solving stops)
+    Given the expression "2 * 3 + 1 : 0"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 * 3 + 1 : 0"
+    Then solving should stop at "6 + 1 : 0"
