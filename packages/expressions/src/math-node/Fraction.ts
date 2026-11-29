@@ -58,6 +58,16 @@ export default class Fraction extends MathNode implements ToFraction {
     }
 
     /**
+     * Move a minus sign into the numerator: -{n} / {d} becomes {-n} / {d}.
+     * Only called on atomic fractions, whose numerator is a constant.
+     *
+     * @returns {Fraction} The fraction with a negated numerator.
+     */
+    negate(): Fraction {
+        return new Fraction(new Constant(-(this.n as Constant).value), this.d);
+    }
+
+    /**
      * Aim to solve a fraction with constants numerator and denominator.
      *
      * @param {MathNode} n The numerator.

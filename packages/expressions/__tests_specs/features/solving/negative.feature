@@ -140,3 +140,37 @@ Feature: Step by step negative numbers
     Then step 0 should be "---5"
     Then step 1 should be "-5"
     And step 1 should be atomic
+
+  Scenario: Expression "-{3} / {2}" (negative irreducible fraction)
+    Given the expression "-{3} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-{3} / {2}"
+    Then step 1 should be "{-3} / {2}"
+    And step 1 should be the last step
+
+  Scenario: Expression "-6 / 4" (negative fraction that reduces to a fraction)
+    Given the expression "-6 / 4"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-{6} / {4}"
+    Then step 1 should be "-{6 : 2} / {4 : 2}"
+    Then step 2 should be "{-3} / {2}"
+    And step 2 should be the last step
+
+  Scenario: Expression "-3 * {3} / {2}" (negative of a fraction times a constant)
+    Given the expression "-3 * {3} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-3 * {3} / {2}"
+    Then step 1 should be "-{3 * 3} / {2}"
+    Then step 2 should be "{-9} / {2}"
+    And step 2 should be the last step
+
+  Scenario: Expression "-{4} / {2}" (negative fraction that reduces to a whole number)
+    Given the expression "-{4} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-{4} / {2}"
+    Then step 1 should be "-2"
+    And step 1 should be atomic

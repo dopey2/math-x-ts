@@ -1,5 +1,6 @@
 import MathNode, { MathNodeType } from "./MathNode";
 import Constant from "./Constant";
+import Fraction from "./Fraction";
 
 /**
  * Represent the Negative operation as a math node.
@@ -27,10 +28,18 @@ export default class Negative extends MathNode {
             return new Constant(-this.content.value);
         }
 
+        if(this.content instanceof Fraction && this.content.isAtomic) {
+            return this.content.negate();
+        }
+
         const next = this.content.next({ isNegative: true });
 
         if(next instanceof Constant) {
             return new Constant(-next.value);
+        }
+
+        if(next instanceof Fraction && next.isAtomic) {
+            return next.negate();
         }
 
         return new Negative(next);
