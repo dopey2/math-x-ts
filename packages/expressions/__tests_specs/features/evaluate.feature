@@ -29,3 +29,7 @@ Feature: Evaluate
   Scenario: Expression "8 - {6 / 4}" (solves to a fraction after several steps)
     Given the expression "8 - {6 / 4}"
     Then the expression should evaluate to 6.5
+
+  Scenario: Expression "7.5 : 2" (solves to a decimal)
+    Given the expression "7.5 : 2"
+    Then the expression should evaluate to 3.75

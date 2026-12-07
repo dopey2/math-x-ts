@@ -310,3 +310,20 @@ Feature: Step by step negative numbers
     Then step 1 should be "{6} / {4}"
     Then step 2 should be "{6 : 2} / {4 : 2}"
     Then last step should be "{3} / {2}"
+
+  Scenario: Expression "-2 * -3 * -1" (a chain of negative products)
+    Given the expression "-2 * -3 * -1"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-2 * (-3) * (-1)"
+    Then step 1 should be "6 * (-1)"
+    Then last step should be "-6"
+
+  Scenario: Expression "-6 : 4" (uneven negative division, then reduced)
+    Given the expression "-6 : 4"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "-6 : 4"
+    Then step 1 should be "{-6} / {4}"
+    Then step 2 should be "{-6 : 2} / {4 : 2}"
+    Then last step should be "{-3} / {2}"

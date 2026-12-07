@@ -181,3 +181,42 @@
     Then step 0 should be "2 ^ {-1 + 2}"
     Then step 1 should be "2 ^ {1}"
     Then last step should be "2"
+
+  Scenario: Expression "({2} / {3}) ^ 2" (a power of a fraction applies to both parts)
+    Given the expression "({2} / {3}) ^ 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "({2} / {3}) ^ {2}"
+    Then step 0 in tex should be "(\frac{2}{3})^{2}"
+    Then step 1 should be "{2 ^ {2}} / {3 ^ {2}}"
+    Then last step should be "{4} / {9}"
+
+  Scenario: Expression "({2} / {3}) ^ 0" (a fraction to the power zero is one)
+    Given the expression "({2} / {3}) ^ 0"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "({2} / {3}) ^ {0}"
+    Then last step should be "1"
+
+  Scenario: Expression "{2} / {3} ^ 2" (a power binds tighter than the fraction bar)
+    Given the expression "{2} / {3} ^ 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{2} / {3 ^ {2}}"
+    Then last step should be "{2} / {9}"
+
+  Scenario: Expression "2 ^ 3 ^ 2" (a power groups from the right)
+    Given the expression "2 ^ 3 ^ 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 ^ {3 ^ {2}}"
+    Then step 1 should be "2 ^ {9}"
+    Then last step should be "512"
+
+  Scenario: Expression "(3 - 5) ^ 2" (a parenthesis gives a negative base, it must stay)
+    Given the expression "(3 - 5) ^ 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "(3 - 5) ^ {2}"
+    Then step 1 should be "(-2) ^ {2}"
+    Then last step should be "4"

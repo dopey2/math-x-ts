@@ -188,3 +188,24 @@ Feature: Step by step base operations
     Then step 4 should be "{2} / {2} + {1} / {2}"
     Then step 5 should be "{2 + 1} / {2}"
     Then last step should be "{3} / {2}"
+
+  Scenario: Expression "7.5 : 2" (a decimal divided by a number stays a decimal)
+    Given the expression "7.5 : 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "7.5 : 2"
+    Then last step should be "3.75"
+
+  Scenario: Expression "0.5 + 1" (a decimal plus a number)
+    Given the expression "0.5 + 1"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "0.5 + 1"
+    Then last step should be "1.5"
+
+  Scenario: Expression "1.5 * 2" (a decimal times a number gives a whole number)
+    Given the expression "1.5 * 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "1.5 * 2"
+    Then last step should be "3"

@@ -1,12 +1,34 @@
 import * as assert from 'assert';
 import { Given, When, Then } from 'quickpickle';
-import { parse, evaluate, solve, MathNode } from '../../src';
+import * as legacyEngine from '../../src';
+import * as nextEngine from '../../src2';
 
+
+/**
+ * What the specs need from a parsed expression, whichever engine built it.
+ */
+interface SpecExpression {
+    isAtomic: boolean;
+    solveAll(): SpecExpression[];
+    numericValue(): number | null;
+    toString(): string;
+    toTex(): string;
+    toJson(): object;
+}
+
+interface SpecEngine {
+    parse(expression: string): SpecExpression;
+    solve(expression: string): SpecExpression;
+    evaluate(expression: string): number;
+}
+
+// The specs run on "src" by default, and on "src2" with ENGINE=src2
+const { parse, evaluate, solve }: SpecEngine = process.env.ENGINE === 'src2' ? nextEngine : legacyEngine;
 
 interface ExpressionWorld {
     expression: string;
-    mathNode: MathNode;
-    steps: MathNode[];
+    mathNode: SpecExpression;
+    steps: SpecExpression[];
     // The highest step number checked so far, so "last step" can check that nothing comes in between
     lastCheckedStep?: number;
 }
@@ -79,6 +101,26 @@ Then('last step should be {string}', (world: ExpressionWorld, result: string) =>
 
     assert.strictEqual(solve(world.expression).toString(), result);
     assert.ok(Object.is(evaluate(world.expression), lastStep.numericValue() ?? NaN));
+});
+
+/**
+ * An expression with an unknown is simplified as far as it goes: the simplified form comes right after
+ * the last numbered step checked, solve() agrees with it, and evaluate() gives NaN since x has no value.
+ */
+Then('the simplified form should be {string}', (world: ExpressionWorld, result: string) => {
+    const LAST_INDEX = world.steps.length - 1;
+    const EXPECTED_INDEX = (world.lastCheckedStep ?? -1) + 1;
+    const lastStep = world.steps[LAST_INDEX];
+
+    assert.strictEqual(
+        LAST_INDEX,
+        EXPECTED_INDEX,
+        `Expected the simplified form at step ${EXPECTED_INDEX}, but solving stopped at step ${LAST_INDEX}: "${lastStep}"`
+    );
+    assert.strictEqual(lastStep.toString(), result);
+
+    assert.strictEqual(solve(world.expression).toString(), result);
+    assert.ok(Number.isNaN(evaluate(world.expression)));
 });
 
 /**

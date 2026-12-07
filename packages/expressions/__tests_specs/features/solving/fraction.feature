@@ -377,3 +377,73 @@ Feature: Step by step fractions
     Then step 0 should be "{1} / {2} * {-3} / {4}"
     Then step 1 should be "{1 * (-3)} / {2 * 4}"
     Then last step should be "{-3} / {8}"
+
+  Scenario: Expression "{1} / {-3} + {1} / {4}" (the sign moves to the numerator before the common denominator)
+    Given the expression "{1} / {-3} + {1} / {4}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{1} / {-3} + {1} / {4}"
+    Then step 1 should be "{-1} / {3} + {1} / {4}"
+    Then step 2 should be "{-1 * 4} / {3 * 4} + {1 * 3} / {4 * 3}"
+    Then step 3 should be "{-4} / {12} + {3} / {12}"
+    Then step 4 should be "{-4 + 3} / {12}"
+    Then last step should be "{-1} / {12}"
+
+  Scenario: Expression "{1} / {2} + {1} / {-2}" (same denominator once the sign has moved)
+    Given the expression "{1} / {2} + {1} / {-2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{1} / {2} + {1} / {-2}"
+    Then step 1 should be "{1} / {2} + {-1} / {2}"
+    Then step 2 should be "{1 + (-1)} / {2}"
+    Then step 3 should be "{1 - 1} / {2}"
+    Then step 4 should be "{0} / {2}"
+    Then last step should be "0"
+
+  Scenario: Expression "{1} / {2} + -1" (fraction plus a negative number shows the sign rule first)
+    Given the expression "{1} / {2} + -1"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{1} / {2} + (-1)"
+    Then step 1 should be "{1} / {2} - 1"
+    Then step 2 should be "{1} / {2} - {1} / {1}"
+    Then step 3 should be "{1} / {2} - {1 * 2} / {1 * 2}"
+    Then step 4 should be "{1} / {2} - {2} / {2}"
+    Then step 5 should be "{1 - 2} / {2}"
+    Then last step should be "{-1} / {2}"
+
+  Scenario: Expression "1 - {1} / {2} - {1} / {3}" (a number and two fractions, left to right)
+    Given the expression "1 - {1} / {2} - {1} / {3}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "1 - {1} / {2} - {1} / {3}"
+    Then step 1 should be "{1} / {1} - {1} / {2} - {1} / {3}"
+    Then step 2 should be "{1 * 2} / {1 * 2} - {1} / {2} - {1} / {3}"
+    Then step 3 should be "{2} / {2} - {1} / {2} - {1} / {3}"
+    Then step 4 should be "{2 - 1} / {2} - {1} / {3}"
+    Then step 5 should be "{1} / {2} - {1} / {3}"
+    Then step 6 should be "{1 * 3} / {2 * 3} - {1 * 2} / {3 * 2}"
+    Then step 7 should be "{3} / {6} - {2} / {6}"
+    Then step 8 should be "{3 - 2} / {6}"
+    Then last step should be "{1} / {6}"
+
+  Scenario: Expression "{1} / {2} + {1} / {2}" (fractions in TeX)
+    Given the expression "{1} / {2} + {1} / {2}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{1} / {2} + {1} / {2}"
+    Then step 0 in tex should be "\frac{1}{2} + \frac{1}{2}"
+    Then step 1 should be "{1 + 1} / {2}"
+    Then step 1 in tex should be "\frac{1 + 1}{2}"
+    Then step 2 should be "{2} / {2}"
+    Then last step should be "1"
+
+  Scenario: Expression "2 * ({1} / {2} + {1} / {2})" (a parenthesis goes away once it holds a single fraction)
+    Given the expression "2 * ({1} / {2} + {1} / {2})"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 * ({1} / {2} + {1} / {2})"
+    Then step 1 should be "2 * {1 + 1} / {2}"
+    Then step 2 should be "2 * {2} / {2}"
+    Then step 3 should be "2 * 1"
+    Then last step should be "2"

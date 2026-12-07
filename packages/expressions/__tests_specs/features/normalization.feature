@@ -114,3 +114,27 @@ Feature: Normalization
     When the expression is parsed
     Then the parsed expression should be isometric
     Then the string output should be "2 * 3"
+
+  Scenario: Expression "7.5" (a decimal number)
+    Given the expression "7.5"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then the string output should be "7.5"
+
+  Scenario: Expression "{1 + 2} * 3" (a group around a sum is shown as a parenthesis)
+    Given the expression "{1 + 2} * 3"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then the string output should be "(1 + 2) * 3"
+
+  Scenario: Expression "2 ^ 3 ^ 2" (a power groups from the right)
+    Given the expression "2 ^ 3 ^ 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then the string output should be "2 ^ {3 ^ {2}}"
+
+  Scenario: Expression "1 / 2 / 3" (a chain of fraction bars groups from the left)
+    Given the expression "1 / 2 / 3"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then the string output should be "{{1} / {2}} / {3}"

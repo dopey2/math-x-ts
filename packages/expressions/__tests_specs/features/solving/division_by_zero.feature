@@ -73,3 +73,27 @@ Feature: Division by zero
     Then the parsed expression should be isometric
     Then step 0 should be "2 * 3 + 1 : 0"
     Then solving should stop at "6 + 1 : 0"
+
+  Scenario: Expression "{1} / {2} + {1} / {0}" (a zero denominator next to a fraction)
+    Given the expression "{1} / {2} + {1} / {0}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then solving should stop at "{1} / {2} + {1} / {0}"
+
+  Scenario: Expression "{3} / {2} : {0} / {5}" (dividing by a fraction that is zero)
+    Given the expression "{3} / {2} : {0} / {5}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then solving should stop at "{3} / {2} : {0} / {5}"
+
+  Scenario: Expression "{1} / {0} * 2" (a zero denominator in a product)
+    Given the expression "{1} / {0} * 2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then solving should stop at "{1} / {0} * 2"
+
+  Scenario: Expression "x : 0" (an unknown divided by zero)
+    Given the expression "x : 0"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then solving should stop at "x : 0"

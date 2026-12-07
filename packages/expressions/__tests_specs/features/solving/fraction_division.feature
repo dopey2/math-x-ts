@@ -181,3 +181,36 @@ Feature: Division with fractions
     Then step 4 should be "1 + {12} / {3}"
     Then step 5 should be "1 + 4"
     Then last step should be "5"
+
+  Scenario: Expression "{2} / {{7} / {9}}" (a fraction in the denominator is a division)
+    Given the expression "{2} / {{7} / {9}}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{2} / {{7} / {9}}"
+    Then step 1 should be "2 : {7} / {9}"
+    Then step 2 should be "{2} / {1} : {7} / {9}"
+    Then step 3 should be "{2} / {1} * {9} / {7}"
+    Then step 4 should be "{2 * 9} / {1 * 7}"
+    Then last step should be "{18} / {7}"
+
+  Scenario: Expression "{{1} / {2}} / {3}" (a fraction in the numerator is a division)
+    Given the expression "{{1} / {2}} / {3}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{{1} / {2}} / {3}"
+    Then step 1 should be "{1} / {2} : 3"
+    Then step 2 should be "{1} / {2} * {1} / {3}"
+    Then step 3 should be "{1 * 1} / {2 * 3}"
+    Then last step should be "{1} / {6}"
+
+  Scenario: Expression "{{1} / {2}} / {{3} / {4}}" (a fraction of two fractions is a division)
+    Given the expression "{{1} / {2}} / {{3} / {4}}"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "{{1} / {2}} / {{3} / {4}}"
+    Then step 1 should be "{1} / {2} : {3} / {4}"
+    Then step 2 should be "{1} / {2} * {4} / {3}"
+    Then step 3 should be "{1 * 4} / {2 * 3}"
+    Then step 4 should be "{4} / {6}"
+    Then step 5 should be "{4 : 2} / {6 : 2}"
+    Then last step should be "{2} / {3}"
