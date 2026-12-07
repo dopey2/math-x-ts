@@ -2,6 +2,49 @@
 
 All notable changes to this project will be documented in this file. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 
+### @math-x-ts/expressions [0.1.1](https://github.com/dopey2/math-x-ts/compare/@math-x-ts/expressions@0.1.0...@math-x-ts/expressions@0.1.1) (2026-12-07)
+
+Bug fixes only. Some expressions now give a different result or different steps: check the first section if you compare against stored results.
+
+#### Expressions
+
+##### Changed results
+
+* **Uneven integer division gives a fraction:** `9 : 4` solves to `{9} / {4}` instead of `2.25`, and `6 : 4` is then reduced to `{3} / {2}`. `evaluate()` still returns the decimal value ([e7b426b](https://github.com/dopey2/math-x-ts/commit/e7b426b), [1c56a20](https://github.com/dopey2/math-x-ts/commit/1c56a20))
+* **An exponent binds tighter than a minus:** `-3 ^ 2` means `-(3 ^ 2)` and solves to `-9`. Write `(-3) ^ 2` or `{-3} ^ 2` for a negative base ([46f4296](https://github.com/dopey2/math-x-ts/commit/46f4296))
+* **Fraction × constant multiplies only the numerator:** `5 * {3} / {2}` gives `{15} / {2}` instead of `{3} / {2}` ([0bec4f8](https://github.com/dopey2/math-x-ts/commit/0bec4f8))
+* **Invalid input throws a parse error** instead of hanging, including an operator with a missing operand ([a7604c5](https://github.com/dopey2/math-x-ts/commit/a7604c5), [f88caf8](https://github.com/dopey2/math-x-ts/commit/f88caf8))
+
+##### Bug fixes
+
+**Solving no longer loops forever**
+
+* A negative fraction like `-{3} / {2}` is solved to the end ([7ce04cf](https://github.com/dopey2/math-x-ts/commit/7ce04cf))
+* Solving stops at a division by zero; that step isn't atomic and `evaluate()` gives `NaN` ([f092a68](https://github.com/dopey2/math-x-ts/commit/f092a68))
+* Solving stops when a step is identical to the previous one; the last step is then not atomic ([eb73eb9](https://github.com/dopey2/math-x-ts/commit/eb73eb9))
+
+**Fractions**
+
+* A fraction is reduced before it is combined with a constant ([fdd890d](https://github.com/dopey2/math-x-ts/commit/fdd890d)) or divided by one ([7babdce](https://github.com/dopey2/math-x-ts/commit/7babdce))
+* Dividing a constant by a fraction multiplies by the inverted fraction ([be3a24c](https://github.com/dopey2/math-x-ts/commit/be3a24c))
+* The dividend is solved before it is divided by a fraction ([ca6d72e](https://github.com/dopey2/math-x-ts/commit/ca6d72e))
+* `evaluate()` works when the expression solves to a fraction ([1c56a20](https://github.com/dopey2/math-x-ts/commit/1c56a20))
+
+**Signs**
+
+* The sign of a negative denominator moves to the numerator ([45bd00d](https://github.com/dopey2/math-x-ts/commit/45bd00d))
+* The sign stays inside a negative fraction numerator ([d980479](https://github.com/dopey2/math-x-ts/commit/d980479)) and a negative exponent ([f285bb2](https://github.com/dopey2/math-x-ts/commit/f285bb2))
+* The sign of a negative number is folded the same way however the tree was built ([d4fc007](https://github.com/dopey2/math-x-ts/commit/d4fc007))
+* A negative exponent base is shown in parentheses ([88d205d](https://github.com/dopey2/math-x-ts/commit/88d205d))
+* A minus in front of a parenthesis is parsed correctly after an operator ([862b9fb](https://github.com/dopey2/math-x-ts/commit/862b9fb))
+
+#### Tests and documentation
+
+Repository-only changes. They don't affect how the package is used.
+
+* **Specs:** new Gherkin features for evaluate, normalization, parse errors, division by zero, fraction division, fraction × constant and negative exponents, and more cases for base operations, exponents, fractions, negatives and parentheses. Every scenario now checks its last step ([ba0795b](https://github.com/dopey2/math-x-ts/commit/ba0795b), [07785bb](https://github.com/dopey2/math-x-ts/commit/07785bb) and earlier `test(expression)` commits)
+* **Docs:** the live example uses `@math-x-ts/expressions` from source ([599c713](https://github.com/dopey2/math-x-ts/commit/599c713))
+
 ### @math-x-ts/expressions [0.1.0](https://github.com/dopey2/math-x-ts/compare/v0.0.12...v0.1.0) (2026-11-28)
 
 First release of `@math-x-ts/expressions`. It replaces `@math-x-ts/core` and `@math-x-ts/parser` (0.0.12), which are merged into this single package.
