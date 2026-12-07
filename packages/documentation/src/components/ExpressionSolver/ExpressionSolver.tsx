@@ -7,11 +7,13 @@ import { MathNode } from '@math-x-ts/expressions';
 import Katex from '../Katex/Katex';
 import './expression-solver.css';
 import Mermaid from "../Mermaid/Mermaid";
-import { mathNodeToMermaid } from "../../tools/tools";
+import { expressionV2ToMermaid, mathNodeToMermaid } from "../../tools/tools";
 
 
 interface Props {
  expression: MathNode;
+ // "v1" is the engine in src, "v2" the one in src2: they share the methods used here
+ engine: 'v1' | 'v2';
  selectedOutput: number;
  onSelectedOutputChange: (v: number) => void
 }
@@ -58,7 +60,8 @@ export default class ExpressionSolver extends React.PureComponent<Props, State> 
    solveNext() {
        const lastStep = this.state.lastStep.next();
 
-       if (this.state.lastStep.isAtomic) {
+       // The v2 engine gives null when there is no next step
+       if (!lastStep || this.state.lastStep.isAtomic) {
            return;
        }
 
@@ -79,7 +82,9 @@ export default class ExpressionSolver extends React.PureComponent<Props, State> 
        if(this.props.selectedOutput === 0) {
            return <Katex tex={mathNode.toTex()} key={i}/>;
        } else if(this.props.selectedOutput === 1) {
-           const mermaidCode = mathNodeToMermaid(mathNode)
+           const mermaidCode = this.props.engine === 'v2'
+               ? expressionV2ToMermaid(mathNode)
+               : mathNodeToMermaid(mathNode)
 
            return (
                <Mermaid key={i} id={`scheme-${i}`}>{mermaidCode}</Mermaid>

@@ -1,6 +1,7 @@
 import React from 'react';
 import introJs from 'intro.js';
 import { parse } from '@math-x-ts/expressions';
+import { parse as parseV2 } from '@math-x-ts/expressions-v2';
 import ExpressionSolver from './ExpressionSolver/ExpressionSolver';
 import LiveDemoTopBar from './LiveDemoTopBar/LiveDemoTopBar';
 import 'intro.js/introjs.css';
@@ -28,11 +29,24 @@ const expressionList = [
     '{ (20 + 16) - 2^{6 - 4}} / { (7 - 8) * (-2)} + 3'
 ];
 
+// Expressions with an unknown, for the v2 engine only
+const polynomialList = [
+    '2x + 3x',
+    '2 + 3x + x^2 + x',
+    '3x * 2x',
+    '2 * (x + 3)',
+    '3 * (x + 2) - 2 * (x - 1)',
+    '(x + 2) * (x + 3)',
+    '(x - 3)^2',
+    '(x + 1)^3'
+];
+
 export default class SampleLiveDemo extends React.PureComponent {
 
     state = {
         expression: expressionList[0],
         selectedOutput: 0,
+        engine: 'v2',
     };
 
     EXPRESSION_SOLVER: ExpressionSolver | null = null;
@@ -50,6 +64,10 @@ export default class SampleLiveDemo extends React.PureComponent {
         this.setState({ expression });
     };
 
+    onEngineChange = (engine) => {
+        this.setState({ engine });
+    };
+
     onSelectedOutputChange = (tab) => {
         this.setState({ selectedOutput: tab });
     };
@@ -58,7 +76,7 @@ export default class SampleLiveDemo extends React.PureComponent {
         let mathNode = null;
 
         try {
-            mathNode = parse(this.state.expression);
+            mathNode = this.state.engine === 'v2' ? parseV2(this.state.expression) : parse(this.state.expression);
         } catch (err) {}
 
         return mathNode;
@@ -109,7 +127,9 @@ export default class SampleLiveDemo extends React.PureComponent {
         return (
             <div>
                 <LiveDemoTopBar
-                    items={expressionList}
+                    items={this.state.engine === 'v2' ? [...expressionList, ...polynomialList] : expressionList}
+                    engine={this.state.engine}
+                    onEngineChange={this.onEngineChange}
                     value={this.state.expression}
                     onChange={this.onExpressionChange}
                     onClickNext={this.onClickNext}
@@ -119,7 +139,8 @@ export default class SampleLiveDemo extends React.PureComponent {
                 {mathNode ? (
                     <ExpressionSolver
                         ref={(ref) => this.EXPRESSION_SOLVER = ref }
-                        key={this.state.expression}
+                        key={`${this.state.engine}:${this.state.expression}`}
+                        engine={this.state.engine}
                         expression={mathNode}
                         onSelectedOutputChange={this.onSelectedOutputChange}
                         selectedOutput={this.state.selectedOutput}

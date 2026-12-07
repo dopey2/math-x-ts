@@ -144,3 +144,72 @@ export const mathNodeToMermaid = (mathNode: MathNode) => {
 
 
 };
+
+
+/**
+ * The label of a v2 monomial without its exponent, eg: "x", "-x", "3x".
+ */
+const monomialLabel = (jsonNode: any) => {
+    const isCoefficientShown = jsonNode.isCoefficientWritten || Math.abs(jsonNode.coefficient) !== 1;
+    const sign = jsonNode.coefficient < 0 ? "-" : "";
+    return `${isCoefficientShown ? jsonNode.coefficient : sign}${jsonNode.unknown}`;
+};
+
+/**
+ * Build the mermaid statements of a v2 node: a sum and a product have one child per term or factor,
+ * the sign or the operator is written on the edge.
+ */
+const buildMermaidJsV2 = (jsonNode: any, id: string): string => {
+    const child = (childNode: any, suffix: string, edge?: string) => {
+        const childId = `${id}_${suffix}`;
+        const arrow = edge ? `-->|"${edge}"|` : "-->";
+        return `${id} ${arrow} ${childId};\n${buildMermaidJsV2(childNode, childId)}`;
+    };
+
+    switch (jsonNode.type) {
+        case "Number":
+            return `${id}["${jsonNode.value}"];`;
+        case "Monomial":
+            return jsonNode.exponent === null
+                ? `${id}["${monomialLabel(jsonNode)}"];`
+                : `${id}["${monomialLabel(jsonNode)} ^"];\n${child(jsonNode.exponent, "e", "exponent")}`;
+        case "Fraction":
+            return [
+                `${id}["Fraction"];`,
+                child(jsonNode.numerator, "n", "numerator"),
+                child(jsonNode.denominator, "d", "denominator")
+            ].join("\n");
+        case "Power":
+            return [
+                `${id}["Power"];`,
+                child(jsonNode.base, "b", "base"),
+                child(jsonNode.exponent, "e", "exponent")
+            ].join("\n");
+        case "Negative":
+        case "Parenthesis":
+            return `${id}["${jsonNode.type}"];\n${child(jsonNode.content, "c")}`;
+        case "Product":
+            return [
+                `${id}["Product"];`,
+                ...jsonNode.factors.map((factor: any, index: number) => {
+                    return child(factor.node, `${index}`, factor.operator === "*" ? "×" : "÷");
+                })
+            ].join("\n");
+        case "Sum":
+            return [
+                `${id}["Sum"];`,
+                ...jsonNode.terms.map((term: any, index: number) => {
+                    return child(term.node, `${index}`, term.sign === "+" ? "+" : "−");
+                })
+            ].join("\n");
+        default:
+            return `${id}["?"];`;
+    }
+};
+
+export const expressionV2ToMermaid = (expression: { toJson: () => object }) => {
+    return `
+            graph TD;
+            ${buildMermaidJsV2(expression.toJson(), "n")}
+           `;
+};

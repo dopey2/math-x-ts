@@ -18,13 +18,15 @@ const config = {
     projectName: 'math-x-ts',
 
     plugins: [
-        // Load the library from its source, so changes to it show up in the live example without a build
+        // Load the library from its source, so changes to it show up in the live example without a build.
+        // "expressions-v2" is the engine in src2, the live example can switch between the two
         () => ({
             name: 'math-x-ts-expressions-source',
             configureWebpack: () => ({
                 resolve: {
                     alias: {
                         '@math-x-ts/expressions': path.resolve(__dirname, '../expressions/src'),
+                        '@math-x-ts/expressions-v2': path.resolve(__dirname, '../expressions/src2'),
                     },
                 },
             }),
