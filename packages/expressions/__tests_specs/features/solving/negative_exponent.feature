@@ -42,6 +42,38 @@ Feature: Minus in front of a power
     Then step 2 should be "-(9)"
     Then last step should be "-9"
 
+  Scenario: Negating a power with a negative exponent after multiplication
+    Given the expression "2 * -2 ^ -2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 * -(2 ^ {-2})"
+    Then the expression should evaluate to -0.5
+
+  Scenario: Negating a power with a negative exponent after subtraction
+    Given the expression "1 - -2 ^ -2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "1 - -(2 ^ {-2})"
+    Then the expression should evaluate to 1.25
+
+  Scenario: Negating a power with a negative group exponent containing subtraction
+    Given the expression "2 * -2 ^ -(3 - 1)"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 * -(2 ^ {-(3 - 1)})"
+    Then the expression should evaluate to -0.5
+
+  Scenario: Negating a power with a double-negated exponent
+    Given the expression "2 * -2 ^ --2"
+    When the expression is parsed
+    Then the parsed expression should be isometric
+    Then step 0 should be "2 * -(2 ^ {(-(-2))})"
+    Then the expression should evaluate to -8
+
+  Scenario: An explicitly negative base in the same product
+    Given the expression "2 * (-2) ^ -2"
+    Then the expression should evaluate to 0.5
+
   Scenario: Expression "-2 ^ 3 + 1" (inside an expression)
     Given the expression "-2 ^ 3 + 1"
     When the expression is parsed

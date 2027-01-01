@@ -54,10 +54,13 @@ const wrapNegativePower = (symbols: string[], minusIndex: number) => {
         return symbols;
     }
 
-    const EXPONENT_INDEX = minusIndex + 3;
-    const EXPONENT_END = isNumber(symbols[EXPONENT_INDEX])
-        ? EXPONENT_INDEX
-        : findClosingParenthesisIndex(symbols, EXPONENT_INDEX);
+    let exponentIndex = minusIndex + 3;
+    while(symbols[exponentIndex] === "-") {
+        exponentIndex++;
+    }
+    const EXPONENT_END = isNumber(symbols[exponentIndex])
+        ? exponentIndex
+        : findClosingParenthesisIndex(symbols, exponentIndex);
 
     if(EXPONENT_END === -1 || EXPONENT_END >= symbols.length) {
         return symbols;
